@@ -1,12 +1,11 @@
 const MediaCard = () => {
   return (
     <div className="media-item">
-      <div className="media-image">
-        <image />
-      </div>
-      <h3>Title</h3>
-      <p>Description</p>
-    </div>
+    <img className="media-item-image" src="https://via.placeholder.com/150" alt="Media Thumbnail" />
+    <p className="media-item-title"> La cité de la peur</p>
+    <p className="media-item-description"> Lorem ipsum dolor sit amet.</p>
+  </div>
+
   );
 };
 

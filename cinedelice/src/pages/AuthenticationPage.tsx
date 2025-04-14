@@ -1,10 +1,10 @@
 const AuthenticationPage = () => {
   return (
     
-    <form className="login-form">
-      <input type="text" placeholder="Username" required />
-      <input type="password" placeholder="Mot de passe" required />
-      <button type="submit">Valider</button>
+    <form className="authentication-form">
+      <input className="form-input-authentication" name="username" type="text" placeholder="Username" required />
+      <input className="form-input-authentication" name="password" type="password" placeholder="Mot de passe" required />
+      <button className="form-button-authentication" type="submit">Valider</button>
     </form>
   );
 };

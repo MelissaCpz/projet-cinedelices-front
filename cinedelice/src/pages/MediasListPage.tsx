@@ -1,44 +1,54 @@
 const MediasListPage = () => {
   return (
     <>
-      <main className="main-content">
-        <div className="top-section">
-          <h1>Recettes de films et séries</h1>
-          <p className="description">
-            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer
-            tincidunt faucibus tristique. Proin in rhoncus velit, sit amet
-            malesuada erat. Aenean pretium turpis quam, ac fermentum nunc tempus
-            eu.
-          </p>
-          <div className="search-container">
-            <input type="text" placeholder="Rechercher un média..." />
-            <button type="button">Rechercher</button>
-          </div>
+      <div className="top-section">
+        <h1>Recettes de films et séries</h1>
+
+        <div className="search-bar">
+          <input type="text" placeholder="Rechercher un film ou une série" />
+        </div>
+      </div>
+
+      <div className="media-grid">
+        
+
+        <div className="media-item">
+          <img className="media-item-image" src="https://via.placeholder.com/150" alt="Media Thumbnail" />
+          <p className="media-item-title"> La cité de la peur</p>
+          <p className="media-item-description"> Lorem ipsum dolor sit amet.</p>
         </div>
 
-        <div className="media-section">
-          
-
-          <div className="media-grid">
-
-            <div className="media-item">
-              <div className="media-image">
-                <image src="" alt="photo de la recette" />
-              </div>
-              <h3>Title</h3>
-              <p>Description</p>
-            </div>
-
-            <div className="media-item">
-              <div className="media-image">
-                <image />
-              </div>
-              <h3>Title</h3>
-              <p>Description</p>
-            </div>
-          </div>
+        <div className="media-item">
+          <img className="media-item-image" src="https://via.placeholder.com/150" alt="Media Thumbnail" />
+          <p className="media-item-title"> La cité de la peur</p>
+          <p className="media-item-description"> Lorem ipsum dolor sit amet.</p>
         </div>
-      </main>
+
+        <div className="media-item">
+          <img className="media-item-image" src="https://via.placeholder.com/150" alt="Media Thumbnail" />
+          <p className="media-item-title"> La cité de la peur</p>
+          <p className="media-item-description"> Lorem ipsum dolor sit amet.</p>
+        </div>
+
+        <div className="media-item">
+          <img className="media-item-image" src="https://via.placeholder.com/150" alt="Media Thumbnail" />
+          <p className="media-item-title"> La cité de la peur</p>
+          <p className="media-item-description"> Lorem ipsum dolor sit amet.</p>
+        </div>
+
+        <div className="media-item">
+          <img className="media-item-image" src="https://via.placeholder.com/150" alt="Media Thumbnail" />
+          <p className="media-item-title"> La cité de la peur</p>
+          <p className="media-item-description"> Lorem ipsum dolor sit amet.</p>
+        </div>
+
+        <div className="media-item">
+          <img className="media-item-image" src="https://via.placeholder.com/150" alt="Media Thumbnail" />
+          <p className="media-item-title"> La cité de la peur</p>
+          <p className="media-item-description"> Lorem ipsum dolor sit amet.</p>
+        </div>
+         
+      </div>
     </>
   );
 };
