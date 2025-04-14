@@ -367,3 +367,29 @@ footer nav a {
     box-shadow: 0 2px 5px rgba(0,0,0,0.1);
 }
 
+/* CSS REGISTER */
+
+.login-form-register {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px
+}
+
+.form-input-register {
+    height : 50px;
+    width: 400px;
+    border-radius: 20px;
+    border: 2px solid #E8C2A5;
+    font-size: 15px;
+}
+
+.form-button-register {
+    height : 50px;
+    width: 400px;
+    border-radius: 20px;
+    background-color: #E8C2A5;
+    color: white;
+    border: none;
+    font-size: 25px;
+}

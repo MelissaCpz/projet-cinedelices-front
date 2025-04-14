@@ -3,26 +3,26 @@ const RegisterPage = () => {
 
     
     <>
-      <form className="login-form">
+      <form className="login-form-register">
         <input
           type="text"
-          className="form-input"
+          className="form-input-register"
           placeholder="Username"
           required
         />
         <input
           type="email"
-          className="form-input"
+          className="form-input-register"
           placeholder="Email"
           required
         />
         <input
           type="password"
-          className="form-input"
+          className="form-input-register"
           placeholder="Mot de passe"
           required
         />
-        <button type="submit" className="form-button">
+        <button type="submit" className="form-button-register">
           Valider
         </button>
       </form>
