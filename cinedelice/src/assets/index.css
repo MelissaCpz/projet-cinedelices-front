@@ -1,4 +1,4 @@
-// CSS HomePage
+/* ROOT */
 
 * {
     margin: 0;
@@ -51,6 +51,7 @@ main {
     max-width: 1200px;
     margin: 0 auto;
     padding: 30px 20px;
+    width: 100%;
 }
 
 .home {
@@ -205,53 +206,16 @@ footer nav a {
     gap: 20px;
     background-color: #e8c3a5;
     padding: 15px 50px;
-    justify-content: space-between;
-    align-items: center;
+    justify-content: center;
+    margin: auto;
 }
 
 
 
 
 
-// CSS AuthPage
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: Arial, sans-serif;
-}
+/* CSS AUTH PAGE */
 
-body {
-    background-color: #fff;
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-}
-
-header {
-    background-color: #e8c3a5;
-    padding: 15px 50px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-}
-
-.branding {
-    color: #5a3821;
-    font-size: 24px;
-    font-weight: bold;
-}
-
-nav {
-    display: flex;
-    gap: 20px;
-}
-
-nav a {
-    color: #5a3821;
-    text-decoration: none;
-    font-size: 16px;
-}
 
 .user-profile {
     display: flex;
@@ -268,13 +232,7 @@ nav a {
     cursor: pointer;
 }
 
-main {
-    flex: 1;
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 30px 20px;
-    width: 100%;
-}
+
 
 .welcome-section {
     text-align: center;
@@ -409,21 +367,3 @@ main {
     box-shadow: 0 2px 5px rgba(0,0,0,0.1);
 }
 
-footer {
-    background-color: #e8c3a5;
-    padding: 15px 0;
-    text-align: center;
-    margin-top: auto;
-}
-
-.footer-nav {
-    display: flex;
-    justify-content: center;
-    gap: 20px;
-}
-
-.footer-nav a {
-    color: #5a3821;
-    text-decoration: none;
-    font-size: 14px;
-}

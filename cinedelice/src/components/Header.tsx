@@ -11,6 +11,7 @@ export default function Header() {
                 <Link to="/">Accueil</Link>
                 <Link to="/recettes">Recettes</Link>
                 <Link to="/media">Films/Séries</Link>
+                <Link to="/register">Inscription</Link>
             </nav>
             <div className='profil-icon'>
                 <Link to="/profil">

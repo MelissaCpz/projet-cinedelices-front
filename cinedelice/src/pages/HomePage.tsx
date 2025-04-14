@@ -1,8 +1,8 @@
 export default function HomePage() { // inclure Header, les Components utile et Footer
     return (
 
-        
-        <main>
+        <>
+   
             <section className="search">
                 <h1>Découvrez les recettes inspirées de vos films et séries préférés</h1>
                 <div className="search-bar">
@@ -10,19 +10,24 @@ export default function HomePage() { // inclure Header, les Components utile et 
                 </div>
             </section>
 
-            <div className="sections"> // Component Categories
+        
+            <div className="sections"> 
                 <div className="categories">
                     <h2>Catégories</h2>
                     <div className="category-buttons">
-                        <button className="category-btn">Entrée</button>
-                        <button className="category-btn plat">Plat</button>
-                        <button className="category-btn dessert">Dessert</button>
-                        <button className="category-btn boisson">Boisson</button>
+                        <button type="button" className="category-btn">Entrée</button>
+                        <button type="button" className="category-btn plat">Plat</button>
+                        <button type="button" className="category-btn dessert">Dessert</button>
+                        <button type="button" className="category-btn boisson">Boisson</button>
                     </div>
 
-                    <div className="recent-recipes"> // Component RecentRecipes
+
+            
+
+                    <div className="recent-recipes"> 
                         <h3>Les recettes les plus récentes</h3>
                         <div className="recipe-grid">
+                            
                             <div className="recipe-card">
                                 <img src="/api/placeholder/200/150" alt="Soupe aux choux" className="recipe-img"/>
                                     <div className="recipe-info">
@@ -53,7 +58,9 @@ export default function HomePage() { // inclure Header, les Components utile et 
                     </div>
                 </div>
 
-                <div className="inspiration"> // Component Inspiration
+                
+
+                <div className="inspiration"> 
                     <h2>Trouvez votre inspiration</h2>
                     <div className="inspiration-cards">
                         <div className="inspiration-card">
@@ -94,6 +101,6 @@ export default function HomePage() { // inclure Header, les Components utile et 
                     </div>
                 </div>
             </div>
-        </main>
-    );
+     </>
+ );
 }  
