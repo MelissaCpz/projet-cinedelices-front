@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CinéDélices - les recettes inspirées des films et séries préférées</title>
+    <link rel="stylesheet" href="./cinedelice/src/assets/reset.css">
+    <link rel="stylesheet" href="./cinedelice/src/assets/index.css">
+</head>
+
+<body>
+    <header>
+        <div class="logo">CinéDélices</div>
+        <nav>
+            <a href="#">Accueil</a>
+            <a href="#">Recettes</a>
+            <a href="#">Films/Séries</a>
+            <a href="#">Ajouter une recette</a>
+        </nav>
+        <div class="profile-icon"></div>
+    </header>
+    
+    <main>
+        <section class="hero">
+            <h1>Découvrez les recettes inspirées de vos films et séries préférés</h1>
+            <div class="search-bar">
+                <input type="text" placeholder="Rechercher une recette, un film, une série...">
+            </div>
+        </section>
+        
+        <div class="sections">
+            <div class="categories">
+                <h2>Catégories</h2>
+                <div class="category-buttons">
+                    <button class="category-btn">Entrée</button>
+                    <button class="category-btn plat">Plat</button>
+                    <button class="category-btn dessert">Dessert</button>
+                    <button class="category-btn boisson">Boisson</button>
+                </div>
+                
+                <div class="recent-recipes">
+                    <h3>Les recettes les plus récentes</h3>
+                    <div class="recipe-grid">
+                        <div class="recipe-card">
+                            <img src="/api/placeholder/200/150" alt="Soupe aux choux" class="recipe-img">
+                            <div class="recipe-info">
+                                <div class="recipe-title">Soupe aux choux</div>
+                                <div class="recipe-origin">De "La soupe aux choux"</div>
+                            </div>
+                            <div class="recipe-category">Plat</div>
+                        </div>
+                        
+                        <div class="recipe-card">
+                            <img src="/api/placeholder/200/150" alt="Pikachu sauté chasseur" class="recipe-img">
+                            <div class="recipe-info">
+                                <div class="recipe-title">Pikachu sauté chasseur</div>
+                                <div class="recipe-origin">De "Pokemon"</div>
+                            </div>
+                            <div class="recipe-category">Plat</div>
+                        </div>
+                        
+                        <div class="recipe-card">
+                            <img src="/api/placeholder/200/150" alt="Cheesecake" class="recipe-img">
+                            <div class="recipe-info">
+                                <div class="recipe-title">Cheesecake</div>
+                                <div class="recipe-origin">De "Friends"</div>
+                            </div>
+                            <div class="recipe-category">Dessert</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="inspiration">
+                <h2>Trouvez votre inspiration</h2>
+                <div class="inspiration-cards">
+                    <div class="inspiration-card">
+                        <img src="/api/placeholder/100/80" alt="Ratatouille" class="inspiration-img">
+                        <div class="inspiration-info">
+                            <div class="recipe-title">Ratatouille</div>
+                            <div class="recipe-origin">De "Ratatouille"</div>
+                            <div class="recipe-category">Plat</div>
+                        </div>
+                    </div>
+                    
+                    <div class="inspiration-card">
+                        <img src="/api/placeholder/100/80" alt="Tarte aux cerises" class="inspiration-img">
+                        <div class="inspiration-info">
+                            <div class="recipe-title">Tarte aux cerises</div>
+                            <div class="recipe-origin">De "Twin Peaks"</div>
+                            <div class="recipe-category">Dessert</div>
+                        </div>
+                    </div>
+                    
+                    <div class="inspiration-card">
+                        <img src="/api/placeholder/100/80" alt="Brochette Caprese" class="inspiration-img">
+                        <div class="inspiration-info">
+                            <div class="recipe-title">Brochette Caprese</div>
+                            <div class="recipe-origin">De "Les Soprano"</div>
+                            <div class="recipe-category">Entrée</div>
+                        </div>
+                    </div>
+                    
+                    <div class="inspiration-card">
+                        <img src="/api/placeholder/100/80" alt="White Russian" class="inspiration-img">
+                        <div class="inspiration-info">
+                            <div class="recipe-title">White Russian</div>
+                            <div class="recipe-origin">De "The Big Lebowski"</div>
+                            <div class="recipe-category">Boisson</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    
+    <footer>
+        <div class="footer">
+            <p>&copy; 2025 CinéDélices.</p>
+            <nav>
+                <a href="/about">À propos</a>
+                <a href="/legalnotices">Mentions légales</a>
+                <a href="/socialnetwork">Réseaux sociaux</a>
+                <a href="/contact">Contact</a>
+            </nav>
+        </div>
+    </footer>
+</body>
+</html>
