@@ -1,5 +1,5 @@
 
-const RecipesListPage = () => {
+export default function RecipesListPage ()  {
   return (
 
     <>
@@ -72,4 +72,3 @@ const RecipesListPage = () => {
   )
 }
 
-export default RecipesListPage

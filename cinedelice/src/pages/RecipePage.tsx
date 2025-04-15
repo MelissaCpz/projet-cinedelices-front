@@ -1,4 +1,4 @@
-const RecipePage = () => {
+export default function RecipePage() {
   return (
     <div className="container">
       <div className="recipe-header">
@@ -61,4 +61,4 @@ const RecipePage = () => {
   );
 };
 
-export default RecipePage;
+

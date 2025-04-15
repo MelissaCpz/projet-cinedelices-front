@@ -1,5 +1,5 @@
 
-const RecipeCard = () => {
+export default function RecipeListCard () {
   return (
 
     <div className="recipe-card-list">
@@ -10,4 +10,4 @@ const RecipeCard = () => {
   )
 }
 
-export default RecipeCard
+

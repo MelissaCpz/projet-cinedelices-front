@@ -1,4 +1,4 @@
-const AuthenticationPage = () => {
+export default function AuthenticationPage ()  {
   return (
     
     <form className="authentication-form">
@@ -9,4 +9,4 @@ const AuthenticationPage = () => {
   );
 };
 
-export default AuthenticationPage;
+

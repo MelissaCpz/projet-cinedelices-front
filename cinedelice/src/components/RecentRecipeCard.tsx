@@ -1,4 +1,4 @@
-const RecentRecipeCard = () => {
+export default function RecentRecipeCard () {
   return (
     <div className="recipe-card">
     <img src="/api/placeholder/200/150" alt="Soupe aux choux" className="recipe-img"/>
@@ -11,4 +11,4 @@ const RecentRecipeCard = () => {
   )
 }
 
-export default RecentRecipeCard
+

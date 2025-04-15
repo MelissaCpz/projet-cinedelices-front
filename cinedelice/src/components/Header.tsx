@@ -4,9 +4,9 @@ import { Link } from 'react-router-dom'; // faudra t-il l'installer ou déjà na
 export default function Header() {
     return (
         <header>
-            <div className='logo'>
-                <Link to="/">CinéDélices</Link>
-            </div>
+           
+                <Link className="logo"to="/">CinéDélices</Link>
+            
             <nav>
                 <Link to="/">Accueil</Link>
                 <Link to="/recettes">Recettes</Link>

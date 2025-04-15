@@ -1,4 +1,11 @@
-const MediasListPage = () => {
+
+
+export default function MediasListPage () {
+
+
+// variable d'état ICI
+
+
   return (
     <>
       <div className="top-section">
@@ -10,8 +17,9 @@ const MediasListPage = () => {
       </div>
 
       <div className="media-grid">
-        
 
+     
+        
         <div className="media-item">
           <img className="media-item-image" src="https://via.placeholder.com/150" alt="Media Thumbnail" />
           <p className="media-item-title"> La cité de la peur</p>
@@ -53,4 +61,4 @@ const MediasListPage = () => {
   );
 };
 
-export default MediasListPage;
+

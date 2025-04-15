@@ -1,5 +1,5 @@
 
-const RecipeInspiration = () => {
+export default function RecipeInspiration ()  {
   return (
     <div className="inspiration-card">
     <img src="/api/placeholder/100/80" alt="Ratatouille" className="inspiration-img"/>
@@ -12,4 +12,4 @@ const RecipeInspiration = () => {
   )
 }
 
-export default RecipeInspiration
+

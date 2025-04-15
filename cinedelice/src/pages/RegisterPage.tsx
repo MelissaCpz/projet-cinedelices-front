@@ -1,4 +1,4 @@
-const RegisterPage = () => {
+export default function Register  () {
   return (
 
     
@@ -30,4 +30,4 @@ const RegisterPage = () => {
   );
 };
 
-export default RegisterPage;
+

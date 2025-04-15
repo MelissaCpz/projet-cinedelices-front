@@ -1,4 +1,4 @@
-export default function HomePage() { // inclure Header, les Components utile et Footer
+export default function HomePage() { 
     return (
 
         <>

@@ -1,4 +1,5 @@
-const MediaPage = () => {
+export default function MediaPage() {
+  
   return (
     <div className="container">
       <div className="media-header">
@@ -52,4 +53,3 @@ const MediaPage = () => {
   );
 };
 
-export default MediaPage;
