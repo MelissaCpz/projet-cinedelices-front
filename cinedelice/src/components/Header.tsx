@@ -1,5 +1,4 @@
-import { Link } from 'react-router-dom'; // faudra t-il l'installer ou déjà natif? 
-
+import { Link } from 'react-router-dom';
 
 export default function Header() {
     return (
