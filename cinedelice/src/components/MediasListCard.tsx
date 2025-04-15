@@ -1,4 +1,4 @@
-const MediasListCard = () => {
+export default function MediasListCard  () {
 
   return (
 
@@ -12,7 +12,7 @@ const MediasListCard = () => {
   );
 };
 
-export default MediasListCard;
+
 
 
 
