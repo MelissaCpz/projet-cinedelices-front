@@ -1,9 +1,7 @@
 import { useEffect, useState } from "react";
 import api from "../utils/api";
-import type { Recipe, Category } from "../@types";
+import type { Recipe, Category, Media } from "../@types";
 import { Link } from "react-router-dom";
-// import { RecipeCategory } from "../RecipeCategory";
-// import { Media } from "../Media";
 
 
 export default function HomePage() { 
@@ -55,7 +53,7 @@ export default function HomePage() {
                     <h2>Catégories</h2>
                     <div className="category-buttons">
                         {recipeCategories.map((category) => (
-                            <button type="button" className="category-btn">{category.name}</button>
+                            <button type="button" className="category-btn" key={category.name}>{category.name}</button>
                         ))}
                     </div>
 
@@ -106,16 +104,16 @@ export default function HomePage() {
                     <h2>Trouvez votre inspiration</h2>
                     <div className="inspiration-cards"> 
 
-                    {/* {Recipe.map((Recipe, RecipeCategory) => (
-                        <div className="inspiration-card">
-                            <img src={Recipe.coverImg} alt={Recipe.name} className="inspiration-img"/>
+                    {recipes.map((recipe) => (
+                        <div className="inspiration-card" key={recipe.id}>
+                            <img src={recipe.coverImg} alt={recipe.name} className="inspiration-img"/>
                                 <div className="inspiration-info">
-                                    <div className="recipe-title">{Recipe.name}</div>
-                                      <div className="recipe-origin">De "{Media.name}"</div> 
-                                    <div className="recipe-category">{RecipeCategory.id}</div>
+                                    <div className="recipe-title">{recipe.name}</div>
+                                      <div className="recipe-origin">De "{recipe.Media.title}"</div> 
+                                    <div className="recipe-category">{recipe.Category.name}</div>
                                 </div>
                         </div>
-                    ))} */}
+                    ))}
 
                         {/* // <div className="inspiration-card">
                         //     <img src="/api/placeholder/100/80" alt="Tarte aux cerises" className="inspiration-img"/>
