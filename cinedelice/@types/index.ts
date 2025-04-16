@@ -21,18 +21,18 @@ export type Recipe = {
     User?: User
 }
 
-export type category_recipe = {
+export type Category_recipe = {
     id: number
     name : string 
 }
 
-export type step = {
+export type Step = {
     id : number
     description : string
     recipe_id : number
 }
 
-export type media = {
+export type Media = {
     id : number
     name : string
     description : string
@@ -40,12 +40,12 @@ export type media = {
    
 }
 
-export type ingredient = {
+export type Ingredient = {
     id : number
     name : string
 }
 
-export type composition = {
+export type Composition = {
     id : number
     recipe_id : number
     ingredient_id : number
