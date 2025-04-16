@@ -147,6 +147,7 @@ h2 {
     gap: 20px;
 }
 
+
 .recipe-card {
     background-color: #fef2ea;
     border-radius: 8px;
@@ -308,6 +309,7 @@ footer nav a {
     background-color: #E8C2A5;
     border-radius: 8px;
     overflow: hidden;
+    margin-top: 2rem;
 }
 
 .recipe-image {
@@ -339,6 +341,37 @@ footer nav a {
     width: 50px;
     border: none;
     border-radius: 20px;
+}
+
+/* CSS RECIPE PAGE */
+
+.recipe-id-container {
+    display : flex;
+    flex-direction: column;
+    
+}
+
+.recipe-id-header {
+    text-align: center;
+}
+
+.recipe-id-image {
+    width: 300px;
+    height: 300px;
+    border-radius: 20px;
+    background-color: #ddd;
+    color: #888;
+    margin: 0 auto;
+
+}
+
+.recipe-id-ingredient-grid {
+    display: flex;
+    gap: 2rem;
+}
+
+.recipe-id-ingredient-grid {
+    
 }
 
 /* CSS MEDIA LIST */

@@ -7,6 +7,11 @@ export default function RecipesListPage ()  {
     <h1 className="category-name">NOM DE LA CATEGORIE</h1>
     <h2 className="recipes-title">Liste des recettes</h2>
 
+    <div className="search-bar">
+          <input type="text" placeholder="Rechercher un ingrédient" />
+        </div>
+    
+
     <div className="recipes-grid">
        
        {/* RecipeCard */}

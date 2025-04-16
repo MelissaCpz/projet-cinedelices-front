@@ -1,14 +1,21 @@
 export default function RecipePage() {
+
+
+  
   return (
-    <div className="container">
-      <div className="recipe-header">
+
+
+
+    <div className="recipe-id-container">
+
+      <div className="recipe-id-header">
         <h1>Nom de la recette</h1>
       </div>
 
-      <div className="recipe-content">
-        <div className="recipe-image">Image</div>
-        <div className="recipe-details">
-          <div className="recipe-meta">
+      <div className="recipe-id-content">
+       <img src="" alt=""  className="recipe-id-image"/>
+        <div className="recipe-id-details">
+          <div className="recipe-id-author">
             <p>
               <strong>Recette créée par :</strong> xxxxxxx
             </p>
@@ -16,7 +23,8 @@ export default function RecipePage() {
               <strong>Inspirée par :</strong> xxxxxxx
             </p>
           </div>
-          <div className="description">
+
+          <div className="recipe-id-description">
             <p>
               <strong>Description :</strong>
             </p>
@@ -32,21 +40,40 @@ export default function RecipePage() {
         </div>
       </div>
 
-      <div className="ingredients">
         <h2>Ingrédients :</h2>
-        <ul>
-          <li>xxxxxxxxxxxxxxxx</li>
-          <li>xxxxxxxxxxxxxxxx</li>
-          <li>xxxxxxxxxxxxxxxx</li>
-          <li>xxxxxxxxxxxxxxxx</li>
-          <li>xxxxxxxxxxxxxxxx</li>
-          <li>xxxxxxxxxxxxxxxx</li>
-          <li>xxxxxxxxxxxxxxxx</li>
-        </ul>
+
+      <div className="recipe-id-ingredient-grid">
+        <div className="recipe-id-ingredient-list">
+
+          <ul>
+            <li>Champignons 250 gr </li>
+            <li>xxxxxxxxxxxxxxxx</li>
+            <li>xxxxxxxxxxxxxxxx</li>
+            <li>xxxxxxxxxxxxxxxx</li>
+            <li>xxxxxxxxxxxxxxxx</li>
+            <li>xxxxxxxxxxxxxxxx</li>
+            <li>xxxxxxxxxxxxxxxx</li>
+          </ul>
+
+        </div>
+
+        <div className="recipe-id-quantity-list">
+
+          <ul>
+            <li>Champignons 250 gr </li>
+            <li>xxxxxxxxxxxxxxxx</li>
+            <li>xxxxxxxxxxxxxxxx</li>
+            <li>xxxxxxxxxxxxxxxx</li>
+            <li>xxxxxxxxxxxxxxxx</li>
+            <li>xxxxxxxxxxxxxxxx</li>
+            <li>xxxxxxxxxxxxxxxx</li>
+          </ul>
+      </div>
       </div>
 
-      <div className="preparation">
         <h2>Préparation :</h2>
+
+      <div className="recipe-id-preparation-step">
         <ol>
           <li>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</li>
           <li>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</li>

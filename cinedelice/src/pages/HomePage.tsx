@@ -5,9 +5,7 @@ export default function HomePage() {
    
             <section className="search">
                 <h1>Découvrez les recettes inspirées de vos films et séries préférés</h1>
-                <div className="search-bar">
-                    <input type="text" placeholder="Rechercher une recette, un film, une série..."/>
-                </div>
+               
             </section>
 
         

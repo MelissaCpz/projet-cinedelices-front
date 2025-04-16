@@ -9,12 +9,17 @@ export default function MediasListPage () {
   return (
     <>
       <div className="top-section">
-        <h1>Recettes de films et séries</h1>
+
+        <h1>Liste des films et séries</h1>
 
         <div className="search-bar">
-          <input type="text" placeholder="Rechercher un film ou une série" />
+          <input type="text" placeholder="Rechercher un film ou série" />
         </div>
+
       </div>
+
+
+
 
       <div className="media-grid">
 
