@@ -1,4 +1,16 @@
+import  { useState, useEffect } from 'react';
+import  {Recipe} from '../@types/index';
+
+
 export default function RecipesListPage() {
+
+
+const [recipes, setRecipes] = useState<Recipe[]>([]);
+
+
+
+
+
     return (
 
         <>

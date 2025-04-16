@@ -21,7 +21,7 @@ export type Recipe = {
     User?: User
 }
 
-export type Category_recipe = {
+export type RecipeCategory = {
     id: number
     name : string 
 }
@@ -51,9 +51,4 @@ export type Composition = {
     ingredient_id : number
     quantity : number
     unit : string
-<<<<<<< HEAD
 }
-=======
-}
-
->>>>>>> ee645f5c426e90515ad123fa1dca2680190fd955
