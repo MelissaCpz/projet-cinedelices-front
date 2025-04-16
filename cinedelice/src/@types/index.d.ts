@@ -1,29 +1,29 @@
 export type User = {
-
     id : number
     username : string
     email : string
     password : string
     verfication_code: string
     role : string
-    
 }
 
 export type Recipe = {
     id: number
     name : string
-    image : string
+    coverImg: string
     description : string
-    author_id : number
-    category_id : number
-    media_id : number
-    active : boolean
-    User?: User
-}
+    mediaId : number
+    actif: boolean 
 
-export type RecipeCategory = {
-    id: number
-    name : string 
+    createdAt: string
+    updatedAt: string
+
+    authorId : number
+    categoryId : number
+    User?: User
+    RecipeCompositions: Composition[]
+    Media: Media
+    Category: Category
 }
 
 export type Step = {
@@ -34,10 +34,10 @@ export type Step = {
 
 export type Media = {
     id : number
-    name : string
-    description : string
-    image : string
-   
+    title : string
+    anecdote: string
+    Recipes?: Recipe[]
+    image: string
 }
 
 export type Ingredient = {
@@ -52,3 +52,10 @@ export type Composition = {
     quantity : number
     unit : string
 }
+
+export type Category = {
+    id: number
+    name: string
+}
+
+
