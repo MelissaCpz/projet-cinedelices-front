@@ -1,5 +1,6 @@
 export default function AddRecipePage() {
     return (
+        
         <>
             <div className="container" />
             <h1>[ Nom de la recette ]</h1>
