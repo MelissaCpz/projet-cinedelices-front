@@ -20,7 +20,7 @@ export default function App() {
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/recettes" element={<RecipesListPage />} />
-          <Route path="/recette/id" element={<RecipePage />} />
+          <Route path="/recette/:idRecipe" element={<RecipePage />} />
           <Route path="/media" element={<MediasListPage />} />
           <Route path="/mediaDetail" element={<MediaPage />} />
           <Route path="/register" element={<RegisterPage />} />
