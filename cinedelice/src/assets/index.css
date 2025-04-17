@@ -43,7 +43,7 @@ header {
 
 nav {
     display: flex;
-    gap: 20px;
+    gap: 60px;
 }
 
 nav a {
@@ -76,6 +76,7 @@ h1 {
     color: #5a3821;
     font-size: 24px;
     margin-bottom: 20px;
+    margin-left: 230px;
 }
 
 .search-bar {

@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import api from "../utils/api";
-import type { Recipe, Category } from "../@types";
+import type { Recipe, Category, Media } from "../@types";
 import { Link } from "react-router-dom";
 
 
@@ -81,28 +81,72 @@ export default function HomePage() {
                   <div className="recipe-category">{recipe.Category.name}</div>
                   {/* <Link to={`/recipe/${recipe.id}`}>Link</Link> */}
                 </div>
-              ))}
-            </div>
-          </div>
-        </div>
+
+            </section>
+
+        
+            <div className="sections"> 
+                <div className="categories">
+                    <h2>Catégories</h2>
+                    <div className="category-buttons">
+                        {recipeCategories.map((category) => (
+                            <button type="button" className="category-btn" key={category.name}>{category.name}</button>
+                        ))}
+                    </div>
+
+
 
         <div className="inspiration">
           <h2>Trouvez votre inspiration</h2>
           <div className="inspiration-cards">
             
-            {/* {Recipe.map((Recipe, RecipeCategory) => (
-                        <div className="inspiration-card">
-                            <img src={Recipe.coverImg} alt={Recipe.name} className="inspiration-img"/>
-                                <div className="inspiration-info">
-                                    <div className="recipe-title">{Recipe.name}</div>
-                                      <div className="recipe-origin">De "{Media.name}"</div> 
-                                    <div className="recipe-category">{RecipeCategory.id}</div>
-                                </div>
+
+
+                    <div className="recent-recipes"> 
+                        <h3>Les recettes les plus récentes</h3>
+                        <div className="recipe-grid">
+
+                            {recipes.map((recipe) => (
+                            <div className="recipe-card" key={recipe.id}>
+                                <img src={recipe.coverImg} alt={recipe.name} className="recipe-img"/>
+                                    <div className="recipe-info">
+                                        <div className="recipe-title">{recipe.name}</div>
+                                        <div className="recipe-origin">De "{recipe.Media.title}"</div>
+                                    </div>
+                                    <div className="recipe-category">{recipe.Category.name}</div>
+                                    <Link to={`/recipe/${recipe.id}`} >Link</Link>
+                            </div>
+                            ))}
                         </div>
-                    ))} */}
-          </div>
-        </div>
-      </div>
-    </>
-  );
-}
+
+                            {/* // <div className="recipe-card">
+                            //     <img src="/api/placeholder/200/150" alt="Pikachu sauté chasseur" className="recipe-img"/>
+                            //         <div className="recipe-info">
+                            //             <div className="recipe-title">Pikachu sauté chasseur</div>
+                            //             <div className="recipe-origin">De "Pokemon"</div>
+                            //         </div>
+                            //         <div className="recipe-category">Plat</div>
+                            // </div>
+
+                            // <div className="recipe-card">
+                            //     <img src="/api/placeholder/200/150" alt="Cheesecake" className="recipe-img"/>
+                            //         <div className="recipe-info">
+                            //             <div className="recipe-title">Cheesecake</div>
+                            //             <div className="recipe-origin">De "Friends"</div>
+                            //         </div>
+                            //         <div className="recipe-category">Dessert</div>
+                            // </div> */}
+                    </div>
+                </div>
+        
+
+                
+
+                <div className="inspiration"> 
+                    <h2>Trouvez votre inspiration</h2>
+                    <div className="inspiration-cards"> 
+
+                    {recipes.map((recipe) => (
+                        <div className="inspiration-card" key={recipe.id}>
+                            <img src={recipe.coverImg} alt={recipe.name} className="inspiration-img"/>
+
