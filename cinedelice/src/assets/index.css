@@ -370,9 +370,6 @@ footer nav a {
     gap: 2rem;
 }
 
-.recipe-id-ingredient-grid {
-    
-}
 
 /* CSS MEDIA LIST */
 
@@ -563,7 +560,7 @@ footer nav a {
     font-size: 15px;
 }
 
-.form-button-register {
+/* .form-button-register {
     height : 50px;
     width: 400px;
     border-radius: 20px;
@@ -571,7 +568,7 @@ footer nav a {
     color: white;
     border: none;
     font-size: 25px;
-}
+} */
 
 /* CSS AUTHENTIFICATION */
 

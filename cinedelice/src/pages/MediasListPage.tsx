@@ -1,8 +1,23 @@
-export default function MediasListPage () {
+import { useEffect, useState } from "react";
+import api from "../utils/api";
+import { Media } from "../@types";
 
+export default function MediasListPage() {
+  const [medias, setMedias] = useState<Media[]>([]);
 
-// variable d'état ICI
+  useEffect(() => {
+    const getMedias = async () => {
+      try {
+        const { data } = await api.get<Media[]>("/medias");
+        console.log("Données reçues pour medias :", data);
+        setMedias(data);
+      } catch (error) {
+        console.error("Error fetching medias:", error);
+      }
+    };
 
+    getMedias();
+  }, []);
 
   return (
     <>
@@ -15,48 +30,18 @@ export default function MediasListPage () {
       </div>
 
       <div className="media-grid">
-
-     
-        
-        <div className="media-item">
-          <img className="media-item-image" src="https://via.placeholder.com/150" alt="Media Thumbnail" />
-          <p className="media-item-title"> La cité de la peur</p>
-          <p className="media-item-description"> Lorem ipsum dolor sit amet.</p>
-        </div>
-
-        <div className="media-item">
-          <img className="media-item-image" src="https://via.placeholder.com/150" alt="Media Thumbnail" />
-          <p className="media-item-title"> La cité de la peur</p>
-          <p className="media-item-description"> Lorem ipsum dolor sit amet.</p>
-        </div>
-
-        <div className="media-item">
-          <img className="media-item-image" src="https://via.placeholder.com/150" alt="Media Thumbnail" />
-          <p className="media-item-title"> La cité de la peur</p>
-          <p className="media-item-description"> Lorem ipsum dolor sit amet.</p>
-        </div>
-
-        <div className="media-item">
-          <img className="media-item-image" src="https://via.placeholder.com/150" alt="Media Thumbnail" />
-          <p className="media-item-title"> La cité de la peur</p>
-          <p className="media-item-description"> Lorem ipsum dolor sit amet.</p>
-        </div>
-
-        <div className="media-item">
-          <img className="media-item-image" src="https://via.placeholder.com/150" alt="Media Thumbnail" />
-          <p className="media-item-title"> La cité de la peur</p>
-          <p className="media-item-description"> Lorem ipsum dolor sit amet.</p>
-        </div>
-
-        <div className="media-item">
-          <img className="media-item-image" src="https://via.placeholder.com/150" alt="Media Thumbnail" />
-          <p className="media-item-title"> La cité de la peur</p>
-          <p className="media-item-description"> Lorem ipsum dolor sit amet.</p>
-        </div>
-         
+        {medias.map((media) => (
+          <div className="media-item" key={media.id}>
+            <img
+              className="media-item-image"
+              src={media.coverImage}
+              alt="photo de couverture du film ou de la série"
+            />
+            <p className="media-item-title">{media.title}</p>
+            <p className="media-item-description"> {media.anecdote}</p>
+          </div>
+        ))}
       </div>
     </>
   );
-};
-
-
+}

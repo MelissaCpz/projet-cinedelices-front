@@ -8,4 +8,4 @@ const api = axios.create({
 
 export default api;
 
-// interceptors sur les requetes et response (qui permettent notamment d'ajouter le token à toutes les requêtes si stocké en localStorage)
+// interceptors sur les requetes et response (qui permettent notamment d'ajouter le token à toutes les requêtes si stocké en localStorage)>>

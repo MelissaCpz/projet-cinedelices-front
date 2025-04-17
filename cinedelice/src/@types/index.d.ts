@@ -34,10 +34,12 @@ export type Step = {
 
 export type Media = {
     id : number
-    title : string
+    title: string
+    coverImage: string
     anecdote: string
-    Recipes?: Recipe[]
-    image: string
+    createdAt: string
+    updatedAt: string
+    Recipes: Recipe[]
 }
 
 export type Ingredient = {

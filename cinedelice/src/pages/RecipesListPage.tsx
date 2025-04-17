@@ -1,5 +1,6 @@
-import  { useState, useEffect } from 'react';
-import  {Recipe} from '../@types/index';
+import  { useState, useEffect, use } from 'react';
+import api from '../utils/api';
+import { Recipe } from '../@types/index';
 
 
 export default function RecipesListPage() {
@@ -7,9 +8,18 @@ export default function RecipesListPage() {
 
 const [recipes, setRecipes] = useState<Recipe[]>([]);
 
-
-
-
+    useEffect(() => {
+        const getRecipes = async () => {
+            try {
+                const { data } = await api.get<Recipe[]>('/recipes');
+                console.log('Données reçues pour les recettes :', data);
+                setRecipes(data);
+            } catch (error) {
+                console.error('Erreur lors de la récupération des recettes :', error);
+            }
+        };
+        getRecipes();
+    }, []);
 
     return (
 
@@ -20,57 +30,13 @@ const [recipes, setRecipes] = useState<Recipe[]>([]);
     
         <div className="recipes-grid">
            
-           {/* RecipeCard */}
-            <div className="recipe-card-list">
-                <div className="recipe-image">Image</div>
-                <div className="recipe-name">Nom de la recette</div>
+            {recipes.map((recipe) => (
+            <div className="recipe-card-list" key={recipe.id}> 
+                <img className="recipe-image" src={recipe.coverImg} alt="photo du film"/>
+                <div className="recipe-name">{recipe.name}</div>
             </div>
+            ))}
     
-                    <div className="recipe-card-list">
-                        <div className="recipe-image">Image</div>
-                        <div className="recipe-name">Nom de la recette</div>
-                    </div>
-    
-                    <div className="recipe-card-list">
-                        <div className="recipe-image">Image</div>
-                        <div className="recipe-name">Nom de la recette</div>
-                    </div>
-    
-                    <div className="recipe-card-list">
-                        <div className="recipe-image">Image</div>
-                        <div className="recipe-name">Nom de la recette</div>
-                    </div>
-    
-                    <div className="recipe-card-list">
-                        <div className="recipe-image">Image</div>
-                        <div className="recipe-name">Nom de la recette</div>
-                    </div>
-    
-                
-                    <div className="recipe-card-list">
-                        <div className="recipe-image">Image</div>
-                        <div className="recipe-name">Nom de la recette</div>
-                    </div>
-    
-                    <div className="recipe-card-list">
-                        <div className="recipe-image">Image</div>
-                        <div className="recipe-name">Nom de la recette</div>
-                    </div>
-    
-                    <div className="recipe-card-list">
-                        <div className="recipe-image">Image</div>
-                        <div className="recipe-name">Nom de la recette</div>
-                    </div>
-    
-                    <div className="recipe-card-list">
-                        <div className="recipe-image">Image</div>
-                        <div className="recipe-name">Nom de la recette</div>
-                    </div>
-    
-                    <div className="recipe-card-list">
-                        <div className="recipe-image">Image</div>
-                        <div className="recipe-name">Nom de la recette</div>
-                    </div>
         </div>
     
         <div className="pagination">
