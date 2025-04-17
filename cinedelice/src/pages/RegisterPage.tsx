@@ -1,5 +1,6 @@
 import api from "../utils/api";
 
+
 export default function RegisterPage() {
 
     const handleSubmit = async (e) => {
@@ -52,3 +53,4 @@ export default function RegisterPage() {
         </>
     );
 };
+
