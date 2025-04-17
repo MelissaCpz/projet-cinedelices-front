@@ -6,6 +6,14 @@ const api = axios.create({
     baseURL: `${urlApi}`,
 })
 
-export default api;
+api.interceptors.request.use((config) => {
+    const token = localStorage.getItem("token");
 
-// interceptors sur les requetes et response (qui permettent notamment d'ajouter le token à toutes les requêtes si stocké en localStorage)>>
+    if(token) {
+        config.headers.Authorization = `${token}`;
+    }
+
+    return config;
+});
+
+export default api;
