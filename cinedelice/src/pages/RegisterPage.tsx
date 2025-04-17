@@ -112,14 +112,14 @@ export default function RegisterPage() {
       <form onSubmit={handleSubmit} className="login-form-register">
         <input
           type="text"
-          className=""
+          className="form-input-register"
           value={username}
           onChange={handleChangeUsername}
           placeholder="Username"
           />
         <input
           type="email"
-          className=""
+          className="form-input-register"
           value={email}
           onChange={handleChangeEmail}
           placeholder="Email"
@@ -127,7 +127,7 @@ export default function RegisterPage() {
         {/* {errorEmail && <p style={{color: "red"}}>{errorEmail}</p>} */}
         <input
           type="password"
-          className=""
+          className="form-input-register"
           value={password}
           onChange={handleChangePassword}
           placeholder="Mot de passe"
@@ -135,7 +135,7 @@ export default function RegisterPage() {
         {/* {errorPassword && <p dangerouslySetInnerHTML={{__html: errorPassword}} />} */}
           <button
             type="submit"
-            className=""
+            className="form-button-register"
             >S'inscrire</button>
       </form>
     </> 

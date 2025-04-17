@@ -1,17 +1,17 @@
 import { Link } from 'react-router-dom';
-import api from '../utils/api';
+// import api from '../utils/api';
 
 export default function Header() {
 
-    const handleButtonClick = () => {
-        api.get('/auth/private')
-            .then(response => {
-                console.log('Réponse de la route privée :', response.data);
-            })
-            .catch(error => {
-                console.error('Erreur lors de l\'accès à la route privée :', error);
-            });
-    }
+    // const handleButtonClick = () => {
+    //     api.get('/auth/private')
+    //         .then(response => {
+    //             console.log('Réponse de la route privée :', response.data);
+    //         })
+    //         .catch(error => {
+    //             console.error('Erreur lors de l\'accès à la route privée :', error);
+    //         });
+    // }
 
     return (
         <header>
@@ -21,10 +21,10 @@ export default function Header() {
             <nav>
                 <Link to="/">Accueil</Link>
                 <Link to="/recettes">Recettes</Link>
-                <Link to="/media">Films/Séries</Link>
-                <Link to="/register">Inscription</Link>
-                <Link to='/authentification'>Connexion</Link>
-                <button onClick={handleButtonClick} type="button">Test Private Route</button>
+                <Link to="/medias">Films/Séries</Link>
+                <Link to="/connexion">Inscription</Link>
+                <Link to='/identification'>Connexion</Link>
+                {/* <button onClick={handleButtonClick} type="button">Test Private Route</button> */}
 
             </nav>
             <div className='profil-icon'>
