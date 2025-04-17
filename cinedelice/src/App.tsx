@@ -10,7 +10,7 @@ import RecipePage from "./pages/RecipePage";
 import AuthentificationPage from "./pages/AuthentificationPage";
 import ProfilePage from "./pages/ProfilePage";
 
-const App = () => {
+export default function App() {
   return (
     <>
       <Header />
@@ -20,7 +20,7 @@ const App = () => {
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/recettes" element={<RecipesListPage />} />
-          <Route path="/recette/id" element={<RecipePage />} />
+          <Route path="/recette/:idRecipe" element={<RecipePage />} />
           <Route path="/media" element={<MediasListPage />} />
           <Route path="/mediaDetail" element={<MediaPage />} />
           <Route path="/register" element={<RegisterPage />} />
@@ -34,5 +34,3 @@ const App = () => {
     </>
   );
 };
-
-export default App;
