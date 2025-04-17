@@ -1,26 +1,44 @@
+import { useParams } from "react-router-dom";
+import { useState, useEffect } from "react";
+import { Recipe } from "../@types/index";
+import api from "../utils/api";
+
 export default function RecipePage() {
+  const { id } = useParams<{ id: string }>();
+
+  const [recipe, setRecipe] = useState<Recipe| null >(null);
+
+  useEffect(() => {
+
+    const getRecipe = async () => {
+      try {
+        const{ data } = await api.get(`/recipes/${id}`);
+        console.log("Données reçues pour la recette :", data);
+        setRecipe(data);
+      } catch (error) {
+        console.error("Erreur lors de la récupération de la recette :", error);
+      }
+    };
+    getRecipe();
+  }, [id]);
 
 
-  
+
   return (
-
-
-
     <div className="recipe-id-container">
-
       <div className="recipe-id-header">
-        <h1>Nom de la recette</h1>
+        <h1>{recipe?.name}</h1>
       </div>
 
       <div className="recipe-id-content">
-       <img src="" alt=""  className="recipe-id-image"/>
+        <img src={recipe?.coverImg} alt="" className="recipe-id-image" />
         <div className="recipe-id-details">
           <div className="recipe-id-author">
             <p>
-              <strong>Recette créée par :</strong> xxxxxxx
+              <strong>Recette créée par :</strong> {recipe?.User?.username}
             </p>
             <p>
-              <strong>Inspirée par :</strong> xxxxxxx
+              <strong>Inspirée par :</strong> {recipe?.Media?.title}
             </p>
           </div>
 
@@ -29,64 +47,38 @@ export default function RecipePage() {
               <strong>Description :</strong>
             </p>
             <p>
-              Lorem Ipsum is simply dummy text of the printing and typesetting
-              industry. Lorem Ipsum has been the industry's standard dummy text
-              ever since the 1500s, when an unknown printer took a galley of
-              type and scrambled it to make a type specimen book. It has
-              survived not only five centuries, but also the leap into
-              electronic typesetting.
+           {recipe?.description}
             </p>
           </div>
         </div>
       </div>
 
-        <h2>Ingrédients :</h2>
+      <h2>Ingrédients :</h2>
 
       <div className="recipe-id-ingredient-grid">
         <div className="recipe-id-ingredient-list">
-
           <ul>
-            <li>Champignons 250 gr </li>
-            <li>xxxxxxxxxxxxxxxx</li>
-            <li>xxxxxxxxxxxxxxxx</li>
-            <li>xxxxxxxxxxxxxxxx</li>
-            <li>xxxxxxxxxxxxxxxx</li>
-            <li>xxxxxxxxxxxxxxxx</li>
-            <li>xxxxxxxxxxxxxxxx</li>
+            {recipe?.Compositions.map((ingredient) => (
+              <li key={ingredient.id}>
+                {ingredient.quantity} {ingredient.unit} de {ingredient.ingredientId}
+              </li>
+            ))}
           </ul>
-
         </div>
-
-        <div className="recipe-id-quantity-list">
-
-          <ul>
-            <li>Champignons 250 gr </li>
-            <li>xxxxxxxxxxxxxxxx</li>
-            <li>xxxxxxxxxxxxxxxx</li>
-            <li>xxxxxxxxxxxxxxxx</li>
-            <li>xxxxxxxxxxxxxxxx</li>
-            <li>xxxxxxxxxxxxxxxx</li>
-            <li>xxxxxxxxxxxxxxxx</li>
-          </ul>
-      </div>
       </div>
 
-        <h2>Préparation :</h2>
+      <h2>Préparation :</h2>
 
       <div className="recipe-id-preparation-step">
         <ol>
-          <li>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</li>
-          <li>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</li>
-          <li>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</li>
-          <li>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</li>
-          <li>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</li>
-          <li>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</li>
-          <li>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</li>
+          {recipe?.Steps.map((step) => (
+            <li key={step.id}>
+              {step.description}
+            </li>
+          ))}
+         
         </ol>
       </div>
     </div>
   );
-};
-
-
-
+}

@@ -21,8 +21,9 @@ export type Recipe = {
     authorId : number
     categoryId : number
     User?: User
-    RecipeCompositions: Composition[]
+    Compositions: Composition[]
     Media: Media
+    Steps: Step[]
     Category: Category
 }
 

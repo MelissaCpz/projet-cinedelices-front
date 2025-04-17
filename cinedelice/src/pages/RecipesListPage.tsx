@@ -1,6 +1,7 @@
-import  { useState, useEffect, use } from 'react';
+import  { useState, useEffect } from 'react';
 import api from '../utils/api';
 import { Recipe } from '../@types/index';
+import { Link } from 'react-router-dom';
 
 
 export default function RecipesListPage() {
@@ -25,16 +26,19 @@ const [recipes, setRecipes] = useState<Recipe[]>([]);
 
         <>
         
-        <h1 className="category-name">NOM DE LA CATEGORIE</h1>
+        
         <h2 className="recipes-title">Liste des recettes</h2>
     
         <div className="recipes-grid">
            
             {recipes.map((recipe) => (
-            <div className="recipe-card-list" key={recipe.id}> 
-                <img className="recipe-image" src={recipe.coverImg} alt="photo du film"/>
-                <div className="recipe-name">{recipe.name}</div>
-            </div>
+                <Link to={`/recette/${recipe.id}`} key={recipe.id} className="recipe-card-link">
+                    <div className="recipe-card-list" key={recipe.id}> 
+                        <img className="recipe-image" src={recipe.coverImg} alt="photo du film"/>
+                        <div className="recipe-name">{recipe.name}</div>
+                    </div>
+                </Link>
+
             ))}
     
         </div>
