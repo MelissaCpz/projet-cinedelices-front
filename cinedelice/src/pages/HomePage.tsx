@@ -54,7 +54,7 @@ export default function HomePage() {
           <h2>Catégories</h2>
           <div className="category-buttons">
             {recipeCategories.map((category) => (
-              <button type="button" className="category-btn">
+              <button type="button" key={category.id} className="category-btn">
                 {category.name}
               </button>
             ))}
@@ -66,6 +66,7 @@ export default function HomePage() {
 
 
               {recipes.map((recipe) => (
+                <Link to={`/recette/${recipe.id}`} className="recipe-card-link" key={recipe.id}>
                 <div className="recipe-card" key={recipe.id}>
                   <img
                     src={recipe.coverImg}
@@ -79,9 +80,11 @@ export default function HomePage() {
                     </div>              
                   </div>
                   <div className="recipe-category">{recipe.Category.name}</div>
-                  {/* <Link to={`/recipe/${recipe.id}`}>Link</Link> */}
+                 
                 </div>
+                </Link>
               ))}
+              
             </div>
           </div>
         </div>
@@ -89,17 +92,20 @@ export default function HomePage() {
         <div className="inspiration">
           <h2>Trouvez votre inspiration</h2>
           <div className="inspiration-cards">
-            
-            {/* {Recipe.map((Recipe, RecipeCategory) => (
-                        <div className="inspiration-card">
-                            <img src={Recipe.coverImg} alt={Recipe.name} className="inspiration-img"/>
+
+                      {recipes.map((recipe) => (
+                        <Link to={`/recette/${recipe.id}`} className="inspiration-card-link" key={recipe.id}>
+                        <div className="inspiration-card" key={recipe.id}>
+                            <img src={recipe.coverImg} alt={recipe.name} className="inspiration-img"/>
                                 <div className="inspiration-info">
-                                    <div className="recipe-title">{Recipe.name}</div>
-                                      <div className="recipe-origin">De "{Media.name}"</div> 
-                                    <div className="recipe-category">{RecipeCategory.id}</div>
+                                    <div className="recipe-title">{recipe.name}</div>
+                                      <div className="recipe-origin">De "{recipe.Media.title}"</div> 
+                                    <div className="recipe-category">{recipe.Category.name}</div>
                                 </div>
                         </div>
-                    ))} */}
+                        </Link>
+                    ))}
+
           </div>
         </div>
       </div>

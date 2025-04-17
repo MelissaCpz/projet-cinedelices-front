@@ -1,21 +1,44 @@
+import { useState } from "react";
+import { Link, useParams } from "react-router-dom";
+import { Media } from "../@types/index";
+import api from "../utils/api";
+import { useEffect } from "react";
+
+
 export default function MediaPage() {
+
+    const { id } = useParams<{ id: string }>();
+    const [media, setMedia] = useState <Media | null>(null);
+
+    useEffect(() => {
+        const getMedia = async () => {
+            try {
+                const { data } = await api.get(`/medias/${id}/recipes`);
+                console.log("Données reçues pour le média :", data);
+                setMedia(data);
+            } catch (error) {
+                console.error("Erreur lors de la récupération du média :", error);
+            }
+        };
+        getMedia();
+    }, [id]);
   
     return (
       <div className="container">
         <div className="media-header">
-          <h1>Nom du média</h1>
+          <h1>{media?.title}</h1>
         </div>
   
         <div className="media-content-detail">
           <img
             className="media-detail-image"
-            src="https://via.placeholder.com/150"
-            alt="Media Thumbnail"
+            src={media?.coverImage}
+            alt={media?.title}
           />
   
           <div className="media-details">
-            <div className="media-title">Titre media</div>
-            <div className="media-anecdote">Annecdote</div>
+            <div className="media-title">{media?.title}</div>
+            <div className="media-anecdote">{media?.anecdote}</div>
           </div>
         </div>
   
@@ -23,30 +46,19 @@ export default function MediaPage() {
           <h2>Recettes associées</h2>
   
           <div className="media-detail-recipe-grid">
-            <div className="recipe-card-media">
+
+          {media?.Recipes.map((recipe) => ( 
+            <Link to={`/recette/${recipe.id}`} key={recipe.id}>
+            <div className="recipe-card-media" key={recipe.id}>
               <img
                 className="recipe-card-media-image"
-                src="https://via.placeholder.com/150"
-                alt="Media Thumbnail"
+                src={recipe.coverImg}
+                alt={recipe.name}
               />
-              <p className="recipe-card-media-title">Nom Recette</p>
+              <p className="recipe-card-media-title">{recipe.name}</p>
             </div>
-            <div className="recipe-card-media">
-              <img
-                className="recipe-card-media-image"
-                src="https://via.placeholder.com/150"
-                alt="Media Thumbnail"
-              />
-              <p className="recipe-card-media-title">Nom Recette</p>
-            </div>
-            <div className="recipe-card-media">
-              <img
-                className="recipe-card-media-image"
-                src="https://via.placeholder.com/150"
-                alt="Media Thumbnail"
-              />
-              <p className="recipe-card-media-title">Nom Recette</p>
-            </div>
+            </Link>
+          ))}
           </div>
         </div>
       </div>

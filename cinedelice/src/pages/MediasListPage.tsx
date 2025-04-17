@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import api from "../utils/api";
 import { Media } from "../@types";
+import { Link } from "react-router-dom";
 
 export default function MediasListPage() {
   const [medias, setMedias] = useState<Media[]>([]);
@@ -36,6 +37,7 @@ export default function MediasListPage() {
 
       <div className="media-grid">
         {medias.map((media) => (
+          <Link to ={`/media/${media.id}`} className="media-item-link" key={media.id}>
           <div className="media-item" key={media.id}>
             <img
               className="media-item-image"
@@ -45,6 +47,7 @@ export default function MediasListPage() {
             <p className="media-item-title">{media.title}</p>
             <p className="media-item-description"> {media.anecdote}</p>
           </div>
+          </Link>
         ))}
       </div>
     </>

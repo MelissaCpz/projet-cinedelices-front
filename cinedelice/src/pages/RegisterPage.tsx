@@ -1,18 +1,11 @@
 import api from "../utils/api";
 import { useState } from "react";
-// import {useForm, SubmitHandler} from "react-hook-form";
 
 export default function RegisterPage() {
-  // Formulaire d'inscription qui va contenir les champs, username, email et mot de passe
-  // Pour chacun des champs on va se définir un state pour avoir un controle parfait dessus
+
   const [username, setUsername] = useState<string>("");
   const [email, setEmail] = useState<string>("");
   const [password, setPassword] = useState<string>("");
-
-  // const [errorEmail, setErrorEmail] = useState<string>("");
-  // const [errorPassword, setErrorPassword] = useState<string>("");
-
-
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -27,45 +20,24 @@ export default function RegisterPage() {
      console.log("User registered successfully:", response.data);
      alert("Inscription réussie !");
 
-    // TODO : récupérer le token depuis la réponse et le stocker dans le local storage
-    // localStorage.setItem("token", response.data.token);
-    // TODO : récupérer les données de l'utilisateur et les mettre dans un Context (à créer)
-
     } catch(e) {
       console.log("Erreur lors de l'inscription");
       console.log(e);
       alert("Erreur lors de l'inscription");
     }
   }
-
   const handleChangeUsername = (e: React.ChangeEvent<HTMLInputElement>) => {
-    // if(e.target.value.length < 30) {
-    //   setUsername(e.target.value);
-    // }
-
-    setUsername(e.target.value);
-
+   setUsername(e.target.value);
   }
-
   const handleChangeEmail = (e: React.ChangeEvent<HTMLInputElement>) => {
-    // // if email is not valid
-    // const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    // if(!emailRegex.test(e.target.value)) {
-    //   setErrorEmail("Email non valide");
-    // }
-    // else {
-    //   setErrorEmail("");
-    // }
     setEmail(e.target.value);
   }
-
-
   const handleChangePassword = (e: React.ChangeEvent<HTMLInputElement>) => {
     // const has8Chars = e.target.value.length >= 8;
-    // const hasUpperCase = /[A-Z]/.test(e.target.value);
-    // const hasLowerCase = /[a-z]/.test(e.target.value);
-    // const hasNumber = /\d/.test(e.target.value);
-    // const hasSpecialChar = /[@$!%*?&]/.test(e.target.value);
+    // // const hasUpperCase = /[A-Z]/.test(e.target.value);
+    // // const hasLowerCase = /[a-z]/.test(e.target.value);
+    // // const hasNumber = /\d/.test(e.target.value);
+    // // const hasSpecialChar = /[@$!%*?&]/.test(e.target.value);
 
     // let sentence = "Le mot de passe n'est pas correct, il doit<br>";
 
