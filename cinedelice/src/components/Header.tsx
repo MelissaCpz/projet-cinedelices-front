@@ -22,8 +22,8 @@ export default function Header() {
                 <Link to="/">Accueil</Link>
                 <Link to="/recettes">Recettes</Link>
                 <Link to="/medias">Films/Séries</Link>
-                <Link to="/connexion">Inscription</Link>
-                <Link to='/identification'>Connexion</Link>
+                <Link to="/inscription">Inscription</Link>
+                <Link to='/connexion'>Connexion</Link>
                 {/* <button onClick={handleButtonClick} type="button">Test Private Route</button> */}
 
             </nav>

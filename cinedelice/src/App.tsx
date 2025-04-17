@@ -14,8 +14,8 @@ export default function App() {
         <Route index element={<HomePage />} />
         <Route path="recettes" element={<RecipesListPage />} />
         <Route path="medias" element={<MediasListPage />} />
-        <Route path="connexion" element={<RegisterPage />} />
-        <Route path="inscription" element={<AuthentificationPage />} />
+        <Route path="inscription" element={<RegisterPage />} />
+        <Route path="connexion" element={<AuthentificationPage />} />
       </Route>
     </Routes>
   
