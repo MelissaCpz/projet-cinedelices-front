@@ -43,11 +43,7 @@ const [recipes, setRecipes] = useState<Recipe[]>([]);
     
         </div>
     
-        <div className="pagination">
-            <button className="page-button" type="button" onClick={() => console.log('Previous page clicked')}> - </button>
-            <p className="page-number"> 1 </p> 
-            <button className="page-button "type="button" onClick={() => console.log('Previous page clicked')}> + </button>
-        </div>
+   
     
     </>
       )
