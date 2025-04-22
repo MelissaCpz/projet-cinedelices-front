@@ -22,7 +22,9 @@ export default function HomePage() {
 
     const getRandomRecipes = async () => {
       try {
-        const { data } = await api.get<Recipe[]>("/recipes?random=true&limit=4");
+        const { data } = await api.get<Recipe[]>(
+          "/recipes?random=true&limit=4",
+        );
         setRandomRecipes(data);
       } catch (error) {
         console.error("Error fetching recipes:", error);
