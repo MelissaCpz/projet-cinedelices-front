@@ -5,11 +5,11 @@ import Footer from "../components/Footer";
 export default function Layout() {
   return (
     <>
-   <Header/>
+      <Header />
       <main>
-      <Outlet/>
+        <Outlet />
       </main>
-     <Footer/>
+      <Footer />
     </>
   );
 }

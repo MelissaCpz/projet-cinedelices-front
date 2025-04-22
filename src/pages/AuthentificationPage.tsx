@@ -2,7 +2,6 @@ import api from "../utils/api";
 import { useState } from "react";
 
 export default function AuthentificationPage() {
-
   const [email, setEmail] = useState<string>("");
   const [password, setPassword] = useState<string>("");
 
@@ -15,7 +14,7 @@ export default function AuthentificationPage() {
         password,
       });
 
-      if(response.status === 200) {
+      if (response.status === 200) {
         localStorage.setItem("token", response.data.token);
       }
 
@@ -26,27 +25,27 @@ export default function AuthentificationPage() {
     }
   };
 
-
   return (
-
     <form onSubmit={handleSubmit} className="authentification-form">
-
-      <input className="form-input-authentification" 
-      value={email} 
-      onChange={(e) => setEmail(e.target.value)}
-      type="text"
-      placeholder="Email"
-       />
-
-      <input className="form-input-authentification" 
-      value={password}
-      onChange={(e) => setPassword(e.target.value)} 
-      type="password" 
-      placeholder="Mot de passe" 
+      <input
+        className="form-input-authentification"
+        value={email}
+        onChange={(e) => setEmail(e.target.value)}
+        type="text"
+        placeholder="Email"
       />
 
-      <button className="form-button-authentification" 
-      type="submit">Valider</button>
+      <input
+        className="form-input-authentification"
+        value={password}
+        onChange={(e) => setPassword(e.target.value)}
+        type="password"
+        placeholder="Mot de passe"
+      />
+
+      <button className="form-button-authentification" type="submit">
+        Valider
+      </button>
     </form>
   );
-};
+}

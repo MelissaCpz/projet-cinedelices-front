@@ -11,7 +11,6 @@ import AddRecipePage from "./pages/AddRecipePage";
 
 export default function App() {
   return (
-    
     <Routes>
       <Route path="/" element={<Layout />}>
         <Route index element={<HomePage />} />
@@ -24,6 +23,5 @@ export default function App() {
         <Route path="connexion" element={<AuthentificationPage />} />
       </Route>
     </Routes>
-  
   );
 }

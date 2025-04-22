@@ -4,6 +4,5 @@ export default function RecipeListCard() {
       <div className="recipe-image">Image</div>
       <div className="recipe-name">Nom de la recette</div>
     </div>
-
-  )
+  );
 }

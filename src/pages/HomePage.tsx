@@ -3,10 +3,7 @@ import api from "../utils/api";
 import type { Recipe, Category } from "../@types";
 import { Link } from "react-router-dom";
 
-
-
 export default function HomePage() {
-  
   const [recipes, setRecipes] = useState<Recipe[]>([]);
   const [recipeCategories, setRecipeCategories] = useState<Category[]>([]);
 
@@ -63,28 +60,30 @@ export default function HomePage() {
           <div className="recent-recipes">
             <h3>Les recettes les plus récentes</h3>
             <div className="recipe-grid">
-
-
               {recipes.map((recipe) => (
-                <Link to={`/recette/${recipe.id}`} className="recipe-card-link" key={recipe.id}>
-                <div className="recipe-card" key={recipe.id}>
-                  <img
-                    src={recipe.coverImg}
-                    alt={recipe.name}
-                    className="recipe-img"
-                  />
-                  <div className="recipe-info">
-                    <div className="recipe-title">{recipe.name}</div>
-                    <div className="recipe-origin">
-                      De "{recipe.Media.title}"
-                    </div>              
+                <Link
+                  to={`/recette/${recipe.id}`}
+                  className="recipe-card-link"
+                  key={recipe.id}
+                >
+                  <div className="recipe-card" key={recipe.id}>
+                    <img
+                      src={recipe.coverImg}
+                      alt={recipe.name}
+                      className="recipe-img"
+                    />
+                    <div className="recipe-info">
+                      <div className="recipe-title">{recipe.name}</div>
+                      <div className="recipe-origin">
+                        De "{recipe.Media.title}"
+                      </div>
+                    </div>
+                    <div className="recipe-category">
+                      {recipe.Category.name}
+                    </div>
                   </div>
-                  <div className="recipe-category">{recipe.Category.name}</div>
-                 
-                </div>
                 </Link>
               ))}
-              
             </div>
           </div>
         </div>
@@ -92,20 +91,30 @@ export default function HomePage() {
         <div className="inspiration">
           <h2>Trouvez votre inspiration</h2>
           <div className="inspiration-cards">
-
-                      {recipes.map((recipe) => (
-                        <Link to={`/recette/${recipe.id}`} className="inspiration-card-link" key={recipe.id}>
-                        <div className="inspiration-card" key={recipe.id}>
-                            <img src={recipe.coverImg} alt={recipe.name} className="inspiration-img"/>
-                                <div className="inspiration-info">
-                                    <div className="recipe-title">{recipe.name}</div>
-                                      <div className="recipe-origin">De "{recipe.Media.title}"</div> 
-                                    <div className="recipe-category">{recipe.Category.name}</div>
-                                </div>
-                        </div>
-                        </Link>
-                    ))}
-
+            {recipes.map((recipe) => (
+              <Link
+                to={`/recette/${recipe.id}`}
+                className="inspiration-card-link"
+                key={recipe.id}
+              >
+                <div className="inspiration-card" key={recipe.id}>
+                  <img
+                    src={recipe.coverImg}
+                    alt={recipe.name}
+                    className="inspiration-img"
+                  />
+                  <div className="inspiration-info">
+                    <div className="recipe-title">{recipe.name}</div>
+                    <div className="recipe-origin">
+                      De "{recipe.Media.title}"
+                    </div>
+                    <div className="recipe-category">
+                      {recipe.Category.name}
+                    </div>
+                  </div>
+                </div>
+              </Link>
+            ))}
           </div>
         </div>
       </div>
