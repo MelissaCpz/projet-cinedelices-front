@@ -68,7 +68,9 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
   }, [loadUserFromCookie]);
 
   const login = (token: string) => {
-    Cookies.set("token", token, { expires: 7 }); // 7 jours
+    Cookies.set("token", token, {
+      expires: new Date(Date.now() + 10 * 60 * 1000), // 10 minutes
+    });
     loadUserFromCookie();
   };
 

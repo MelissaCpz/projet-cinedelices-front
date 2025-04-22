@@ -1,7 +1,10 @@
+import { useAuth } from "../context/AuthContext";
 import api from "../utils/api";
 import { toast } from "react-toastify";
 
 export default function AuthentificationPage() {
+  const { login } = useAuth();
+
   const handleSubmit = async (formData: FormData) => {
     const email = formData.get("email") as string;
     const password = formData.get("password") as string;
@@ -12,8 +15,10 @@ export default function AuthentificationPage() {
         password,
       });
 
+      const token = response.data.token;
+
       if (response.status === 200) {
-        document.cookie = `token=${response.data.token}; path=/; max-age=3600`;
+        login(token);
         toast("Connexion réussie, redirection vers la page d'accueil...", {
           theme: "dark",
           type: "success",
@@ -24,7 +29,7 @@ export default function AuthentificationPage() {
         });
 
         setTimeout(() => {
-         window.location.href = "/";
+          window.location.href = "/";
         }, 3000);
       }
     } catch (error) {
