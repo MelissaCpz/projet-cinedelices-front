@@ -1,12 +1,12 @@
+import { useNavigate } from "react-router-dom";
 import api from "../utils/api";
-import { useState } from "react";
 
 export default function AuthentificationPage() {
-  const [email, setEmail] = useState<string>("");
-  const [password, setPassword] = useState<string>("");
+  const navigate = useNavigate();
 
-  const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
+  const handleSubmit = async (formData: FormData) => {
+    const email = formData.get("email") as string;
+    const password = formData.get("password") as string;
 
     try {
       const response = await api.post("/auth/login", {
@@ -15,32 +15,28 @@ export default function AuthentificationPage() {
       });
 
       if (response.status === 200) {
-        localStorage.setItem("token", response.data.token);
+        document.cookie = `token=${response.data.token}; path=/; max-age=3600`;
+        navigate("/");
       }
-
-      console.log("User logged in successfully:", response.data);
-      // Redirection ou autre action après la connexion réussie
     } catch (error) {
       console.error("Error logging in user:", error);
     }
   };
 
   return (
-    <form onSubmit={handleSubmit} className="authentification-form">
+    <form action={handleSubmit} className="authentification-form">
       <input
         className="form-input-authentification"
-        value={email}
-        onChange={(e) => setEmail(e.target.value)}
         type="text"
         placeholder="Email"
+        name="email"
       />
 
       <input
         className="form-input-authentification"
-        value={password}
-        onChange={(e) => setPassword(e.target.value)}
         type="password"
         placeholder="Mot de passe"
+        name="password"
       />
 
       <button className="form-button-authentification" type="submit">
