@@ -4,7 +4,7 @@ import HomePage from "./pages/HomePage";
 import RecipesListPage from "./pages/RecipesListPage";
 import MediasListPage from "./pages/MediasListPage";
 import RegisterPage from "./pages/RegisterPage";
-import AuthentificationPage from "./pages/AuthentificationPage";
+import LoginPage from "./pages/login/LoginPage";
 import RecipePage from "./pages/RecipePage";
 import MediaPage from "./pages/MediaPage";
 import AddRecipePage from "./pages/AddRecipePage";
@@ -20,7 +20,7 @@ export default function App() {
         <Route path="medias" element={<MediasListPage />} />
         <Route path="media/:id" element={<MediaPage />} />
         <Route path="register" element={<RegisterPage />} />
-        <Route path="login" element={<AuthentificationPage />} />
+        <Route path="login" element={<LoginPage />} />
       </Route>
     </Routes>
   );
