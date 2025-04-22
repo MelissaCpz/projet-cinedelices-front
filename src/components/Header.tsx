@@ -1,16 +1,8 @@
 import { Link } from "react-router-dom";
-// import api from '../utils/api';
+import { useAuth } from "../context/AuthContext";
 
 export default function Header() {
-  // const handleButtonClick = () => {
-  //     api.get('/auth/private')
-  //         .then(response => {
-  //             console.log('Réponse de la route privée :', response.data);
-  //         })
-  //         .catch(error => {
-  //             console.error('Erreur lors de l\'accès à la route privée :', error);
-  //         });
-  // }
+  const { isAuthenticated, logout } = useAuth();
 
   return (
     <header>
@@ -22,15 +14,17 @@ export default function Header() {
         <Link to="/">Accueil</Link>
         <Link to="/recettes">Recettes</Link>
         <Link to="/medias">Films/Séries</Link>
-        <Link to="/inscription">Inscription</Link>
-        <Link to="/connexion">Connexion</Link>
-        {/* <button onClick={handleButtonClick} type="button">Test Private Route</button> */}
+        {isAuthenticated ? (
+          <button type="button" onClick={logout} className="logout-button">
+            Déconnexion
+          </button>
+        ) : (
+          <>
+            <Link to="/inscription">Inscription</Link>
+            <Link to="/connexion">Connexion</Link>
+          </>
+        )}
       </nav>
-      <div className="profil-icon">
-        <Link to="/profil">
-          {/* <img src="Mettre le lien de l'icone du profil.jpg alt="Profil Icon" /> */}
-        </Link>
-      </div>
     </header>
   );
 }

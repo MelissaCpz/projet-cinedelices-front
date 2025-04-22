@@ -49,6 +49,7 @@ a {
 nav {
   display: flex;
   gap: 60px;
+  align-items: center;
 }
 
 nav a {
@@ -578,6 +579,16 @@ footer nav {
   color: white;
   border: none;
   font-size: 25px;
+}
+
+.logout-button {
+  padding: 8px 15px;
+  background-color: #5a3821;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 14px;
 }
 
 .form-button-authentification:hover {
