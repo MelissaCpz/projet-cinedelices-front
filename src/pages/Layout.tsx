@@ -1,8 +1,8 @@
 import { Outlet } from "react-router-dom";
-import Header from "../components/Header";
-import Footer from "../components/Footer";
-import ContextWrappers from "../components/ContextWrappers";
 import { ToastContainer } from "react-toastify";
+import ContextWrappers from "../components/ContextWrappers";
+import Footer from "../components/footer/footer";
+import Header from "../components/header/header";
 
 export default function Layout() {
   return (

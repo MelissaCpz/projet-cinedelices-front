@@ -14,13 +14,13 @@ export default function App() {
     <Routes>
       <Route path="/" element={<Layout />}>
         <Route index element={<HomePage />} />
-        <Route path="recettes" element={<RecipesListPage />} />
-        <Route path="recette/:id" element={<RecipePage />} />
-        <Route path="addrecette" element={<AddRecipePage />} />
+        <Route path="recipes" element={<RecipesListPage />} />
+        <Route path="recipes/:id" element={<RecipePage />} />
+        <Route path="addrecipe" element={<AddRecipePage />} />
         <Route path="medias" element={<MediasListPage />} />
         <Route path="media/:id" element={<MediaPage />} />
-        <Route path="inscription" element={<RegisterPage />} />
-        <Route path="connexion" element={<AuthentificationPage />} />
+        <Route path="register" element={<RegisterPage />} />
+        <Route path="login" element={<AuthentificationPage />} />
       </Route>
     </Routes>
   );

@@ -1,9 +1,11 @@
+import { useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import api from "../utils/api";
 import { toast } from "react-toastify";
 
 export default function AuthentificationPage() {
   const { login } = useAuth();
+  const naviagte = useNavigate();
 
   const handleSubmit = async (formData: FormData) => {
     const email = formData.get("email") as string;
@@ -19,18 +21,8 @@ export default function AuthentificationPage() {
 
       if (response.status === 200) {
         login(token);
-        toast("Connexion réussie, redirection vers la page d'accueil...", {
-          theme: "dark",
-          type: "success",
-          position: "top-right",
-          autoClose: 3000,
-          hideProgressBar: true,
-          closeOnClick: true,
-        });
-
-        setTimeout(() => {
-          window.location.href = "/";
-        }, 3000);
+        toast.success("Connexion réussie !");
+        naviagte("/");
       }
     } catch (error) {
       console.error("Error logging in user:", error);
