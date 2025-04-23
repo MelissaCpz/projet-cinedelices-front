@@ -1,7 +1,8 @@
+import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
-import { useState, useEffect } from "react";
 import type { Recipe } from "../../@types/index";
 import api from "../../utils/api";
+import "./recipePage.scss";
 
 export default function RecipePage() {
   const { recipeid } = useParams<{ recipeid: string }>();
@@ -21,57 +22,53 @@ export default function RecipePage() {
   }, [recipeid]);
 
   return (
-    <div className="recipe-id-container">
-      <div className="recipe-id-header">
-        <h1>{recipe?.name}</h1>
-      </div>
+    <div className="recipe">
+      <h1 className="recipe__header">{recipe?.name}</h1>
 
-      <div className="recipe-id-content">
-        <img src={recipe?.coverImg} alt="" className="recipe-id-image" />
-        <div className="recipe-id-details">
-          <div className="recipe-id-author">
+      <div className="recipe__wrapper">
+        <img src={recipe?.coverImg} alt="" className="recipe__image" />
+
+        <div className="recipe__details">
+          <div className="recipe__details__author">
             <p>
-              <strong>Recette créée par :</strong> {recipe?.Author?.username}
+              Recette créée par :{" "}
+              <b style={{ fontWeight: "bold" }}>{recipe?.Author?.username}</b>
             </p>
             <p>
-              <strong>Inspirée par :</strong> {recipe?.Media?.title}
+              Inspirée par :{" "}
+              <b style={{ fontWeight: "bold" }}>{recipe?.Media?.title}</b>
             </p>
           </div>
 
-          <div className="recipe-id-description">
-            <p>
-              <strong>Description :</strong>
-            </p>
-            <p>{recipe?.description}</p>
+          <div className="recipe__details__description">
+            <p>Description : {recipe?.description}</p>
           </div>
         </div>
       </div>
 
       <h2>Ingrédients :</h2>
 
-      <div className="recipe-id-ingredient-grid">
-        <div className="recipe-id-ingredient-list">
-          <ul>
-            {recipe?.Compositions.map((ingredient) => (
-              <li key={ingredient.id}>
-                <p>
-                  <b style={{ fontWeight: "bold" }}>
-                    {ingredient.quantity}{" "}{ingredient.unit}{" "}
-                  </b>
-                  de{" "}
-                  <b style={{ fontWeight: "bold" }}>
-                    {ingredient.Ingredient.name}
-                  </b>
-                </p>
-              </li>
-            ))}
-          </ul>
-        </div>
+      <div className="recipe__ingredients">
+        <ul>
+          {recipe?.Compositions.map((ingredient) => (
+            <li key={ingredient.id}>
+              <p>
+                <b style={{ fontWeight: "bold" }}>
+                  {ingredient.quantity} {ingredient.unit}{" "}
+                </b>
+                de{" "}
+                <b style={{ fontWeight: "bold" }}>
+                  {ingredient.Ingredient.name}
+                </b>
+              </p>
+            </li>
+          ))}
+        </ul>
       </div>
 
       <h2>Préparation :</h2>
 
-      <div className="recipe-id-preparation-step">
+      <div className="recipe__steps">
         <ol>
           {recipe?.Steps.map((step) => (
             <li key={step.id}>{step.description}</li>
