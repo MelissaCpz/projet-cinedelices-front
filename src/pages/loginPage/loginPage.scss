@@ -37,6 +37,20 @@
             }
         }
 
+        &__errors {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            width: 100%;
+
+            p {
+                &::before {
+                    content: "- ";
+                    font-size: 20px;
+                }
+            }
+        }
+
         &__input {
             display: flex;
             flex-direction: column;
