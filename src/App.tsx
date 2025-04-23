@@ -5,7 +5,8 @@ import Layout from "./pages/Layout";
 import MediaPage from "./pages/MediaPage";
 import MediasListPage from "./pages/MediasListPage";
 import RecipePage from "./pages/RecipePage";
-import RegisterPage from "./pages/RegisterPage";
+import RegisterPage from "./pages/register/RegisterPage";
+import RegisterConfirmation from "./pages/registerConfirmation/RegisterConfirmation";
 import LoginPage from "./pages/login/LoginPage";
 import RecipesListPage from "./pages/recipesList/RecipesListPage";
 
@@ -20,6 +21,7 @@ export default function App() {
         <Route path="medias" element={<MediasListPage />} />
         <Route path="media/:id" element={<MediaPage />} />
         <Route path="register" element={<RegisterPage />} />
+        <Route path="registerConfirmation" element={<RegisterConfirmation />} />
         <Route path="login" element={<LoginPage />} />
       </Route>
     </Routes>

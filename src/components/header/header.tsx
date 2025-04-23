@@ -1,12 +1,21 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext";
 import { Button } from "../button/button";
 import "./header.scss";
 
 export default function Header() {
-  const { isAuthenticated, logout } = useAuth();
+  const { IsAuthenticated, logout } = useAuth();
   const [menuOpen, setMenuOpen] = useState(false);
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
+
+  useEffect(() => {
+    const checkAuth = async () => {
+      const authStatus = await IsAuthenticated();
+      setIsAuthenticated(authStatus);
+    };
+    checkAuth();
+  }, [IsAuthenticated]);
 
   const toggleMenu = () => {
     setMenuOpen(!menuOpen);

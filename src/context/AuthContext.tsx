@@ -12,15 +12,16 @@ import { jwtDecode } from "jwt-decode";
 
 interface JwtPayload {
   sub: string;
-  name?: string;
-  email?: string;
+  id: number;
+  username: string;
+  email: string;
+  isConfirmed: boolean;
   exp: number;
-  [key: string]: unknown;
 }
 
 interface AuthContextType {
   user: JwtPayload | null;
-  isAuthenticated: boolean;
+  IsAuthenticated: () => Promise<boolean>;
   login: (token: string) => void;
   logout: () => void;
 }
@@ -81,7 +82,26 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
 
   return (
     <AuthContext.Provider
-      value={{ user, isAuthenticated: !!user, login, logout }}
+      value={{
+        user,
+        IsAuthenticated: async () => {
+          const token = Cookies.get("token");
+          if (token) {
+            try {
+              const decoded = jwtDecode<JwtPayload>(token);
+              // Vérifier expiration
+              const now = Date.now() / 1000;
+              return decoded.exp > now;
+            } catch (error) {
+              console.error("Token invalide");
+              return false;
+            }
+          }
+          return false;
+        },
+        login,
+        logout,
+      }}
     >
       {children}
     </AuthContext.Provider>

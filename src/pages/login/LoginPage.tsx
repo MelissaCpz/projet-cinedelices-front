@@ -38,7 +38,9 @@ export default function LoginPage() {
     <form action={handleSubmit} className="login">
       <div className="login__container">
         <div className="login__container__input">
+          <label htmlFor="email">Email</label>
           <input type="text" placeholder="Email" name="email" />
+          <label htmlFor="password">Mot de passe</label>
           <input type="password" placeholder="Mot de passe" name="password" />
         </div>
         <button type="submit">Se connecter</button>
