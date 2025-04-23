@@ -41,6 +41,11 @@ export default function LoginPage() {
     e.preventDefault();
     validateForm();
 
+    if (validationErrors.length > 0) {
+      toast.error("Veuillez corriger les erreurs de validation !");
+      return;
+    }
+
     try {
       const response = await api.post("/auth/login", {
         email,

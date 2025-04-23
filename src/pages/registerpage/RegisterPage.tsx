@@ -45,6 +45,11 @@ export default function RegisterPage() {
     e.preventDefault();
     validateForm();
 
+    if (validationErrors.length > 0) {
+      toast.error("Veuillez corriger les erreurs de validation.");
+      return;
+    }
+
     try {
       const request = await api.post("/auth/register", {
         username: username,
