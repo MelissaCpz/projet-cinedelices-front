@@ -3,22 +3,23 @@ import { Link, useParams } from "react-router-dom";
 import type { Media } from "../../@types/index";
 import api from "../../utils/api";
 import { useEffect } from "react";
+import { ROUTES } from "../../App";
 
 export default function MediaPage() {
-  const { id } = useParams<{ id: string }>();
+  const { mediaid } = useParams<{ mediaid: string }>();
   const [media, setMedia] = useState<Media | null>(null);
 
   useEffect(() => {
     const getMedia = async () => {
       try {
-        const { data } = await api.get(`/medias/${id}/recipes`);
+        const { data } = await api.get(`/medias/${mediaid}/recipes`);
         setMedia(data);
       } catch (error) {
         console.error("Erreur lors de la récupération du média :", error);
       }
     };
     getMedia();
-  }, [id]);
+  }, [mediaid]);
 
   return (
     <div className="container">
@@ -44,7 +45,11 @@ export default function MediaPage() {
 
         <div className="media-detail-recipe-grid">
           {media?.Recipes.map((recipe) => (
-            <Link to={`/recipes/${recipe.id}`} key={recipe.id}>
+            <Link
+              // to={`/recipes/${recipe.id}`}
+              to={ROUTES.RECIPE.replace(":recipeid", recipe.id.toString())}
+              key={recipe.id}
+            >
               <div className="recipe-card-media" key={recipe.id}>
                 <img
                   className="recipe-card-media-image"

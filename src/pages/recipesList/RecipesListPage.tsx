@@ -4,6 +4,7 @@ import type { Recipe } from "../../@types/index";
 import { Card } from "../../components/card/card";
 import api from "../../utils/api";
 import "./recipesListPage.scss";
+import { ROUTES } from "../../App";
 
 export default function RecipesListPage() {
   const [recipes, setRecipes] = useState<Recipe[]>([]);
@@ -28,7 +29,8 @@ export default function RecipesListPage() {
         <div className="recipes-grid">
           {recipes.map((recipe) => (
             <Link
-              to={`/recipes/${recipe.id}`}
+              // to={`/recipes/${recipe.id}`}
+              to={ROUTES.RECIPE.replace(":recipeid", recipe.id.toString())}
               key={recipe.id}
               className="recipe-card-link"
             >

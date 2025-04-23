@@ -10,19 +10,34 @@ import RecipesListPage from "./pages/recipesList/RecipesListPage";
 import RegisterPage from "./pages/register/RegisterPage";
 import RegisterConfirmation from "./pages/registerConfirmation/RegisterConfirmation";
 
+export const ROUTES = {
+  HOME: "/",
+  RECIPES: "/recipes",
+  RECIPE: "/recipes/:recipeid",
+  ADD_RECIPE: "/recipes/create",
+  MEDIAS: "/medias",
+  MEDIA: "/media/:mediaid",
+  REGISTER: "/auth/register",
+  REGISTER_CONFIRMATION: "/auth/confirmation",
+  LOGIN: "/auth/login",
+};
+
 export default function App() {
   return (
     <Routes>
-      <Route path="/" element={<Layout />}>
+      <Route path={ROUTES.HOME} element={<Layout />}>
         <Route index element={<HomePage />} />
-        <Route path="recipes" element={<RecipesListPage />} />
-        <Route path="recipes/:id" element={<RecipePage />} />
-        <Route path="addrecipe" element={<AddRecipePage />} />
-        <Route path="medias" element={<MediasListPage />} />
-        <Route path="media/:id" element={<MediaPage />} />
-        <Route path="register" element={<RegisterPage />} />
-        <Route path="registerConfirmation" element={<RegisterConfirmation />} />
-        <Route path="login" element={<LoginPage />} />
+        <Route path={ROUTES.RECIPES} element={<RecipesListPage />} />
+        <Route path={ROUTES.RECIPE} element={<RecipePage />} />
+        <Route path={ROUTES.ADD_RECIPE} element={<AddRecipePage />} />
+        <Route path={ROUTES.MEDIAS} element={<MediasListPage />} />
+        <Route path={ROUTES.MEDIA} element={<MediaPage />} />
+        <Route path={ROUTES.REGISTER} element={<RegisterPage />} />
+        <Route
+          path={ROUTES.REGISTER_CONFIRMATION}
+          element={<RegisterConfirmation />}
+        />
+        <Route path={ROUTES.LOGIN} element={<LoginPage />} />
       </Route>
     </Routes>
   );

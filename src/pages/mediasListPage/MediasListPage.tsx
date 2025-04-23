@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import api from "../../utils/api";
 import type { Media } from "../../@types";
 import { Link } from "react-router-dom";
+import { ROUTES } from "../../App";
 
 export default function MediasListPage() {
   const [medias, setMedias] = useState<Media[]>([]);
@@ -32,7 +33,8 @@ export default function MediasListPage() {
       <div className="media-grid">
         {medias.map((media) => (
           <Link
-            to={`/media/${media.id}`}
+            // to={`/media/${media.id}`}
+            to={ROUTES.MEDIA.replace(":mediaid", media.id.toString())}
             className="media-item-link"
             key={media.id}
           >

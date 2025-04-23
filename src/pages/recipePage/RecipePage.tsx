@@ -4,21 +4,21 @@ import type { Recipe } from "../../@types/index";
 import api from "../../utils/api";
 
 export default function RecipePage() {
-  const { id } = useParams<{ id: string }>();
+  const { recipeid } = useParams<{ recipeid: string }>();
 
   const [recipe, setRecipe] = useState<Recipe | null>(null);
 
   useEffect(() => {
     const getRecipe = async () => {
       try {
-        const { data } = await api.get(`/recipes/${id}`);
+        const { data } = await api.get(`/recipes/${recipeid}`);
         setRecipe(data);
       } catch (error) {
         console.error("Erreur lors de la récupération de la recette :", error);
       }
     };
     getRecipe();
-  }, [id]);
+  }, [recipeid]);
 
   return (
     <div className="recipe-id-container">

@@ -5,6 +5,7 @@ import api from "../../utils/api";
 import { SearchBar } from "../../components/searchbar/searchbar";
 import { Categories } from "../../components/categories/categories";
 import { Card } from "../../components/card/card";
+import { ROUTES } from "../../App";
 
 export default function HomePage() {
   const [recipes, setRecipes] = useState<Recipe[]>([]);
@@ -48,7 +49,8 @@ export default function HomePage() {
             <div className="grid">
               {recipes.map((recipe) => (
                 <Link
-                  to={`/recette/${recipe.id}`}
+                  // to={`/recette/${recipe.id}`}
+                  to={ROUTES.RECIPE.replace(":recipeid", recipe.id.toString())}
                   className="recipe-card-link"
                   key={recipe.id}
                 >
@@ -73,7 +75,8 @@ export default function HomePage() {
           <div className="inspiration-cards">
             {randomRecipes.map((recipe) => (
               <Link
-                to={`/recette/${recipe.id}`}
+                // to={`/recette/${recipe.id}`}
+                to={ROUTES.RECIPE.replace(":recipeid", recipe.id.toString())}
                 className="inspiration-card-link"
                 key={recipe.id}
               >

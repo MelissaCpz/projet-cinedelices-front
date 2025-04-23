@@ -4,6 +4,7 @@ import "./registerConfirmation.scss";
 import { useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
 import { useAuth } from "../../context/AuthContext";
+import { ROUTES } from "../../App";
 
 export default function RegisterConfirmation() {
   const [code, setCode] = useState<string>("");
@@ -14,13 +15,13 @@ export default function RegisterConfirmation() {
   const blockForUnauthenticatedUsers = useCallback(async () => {
     const isAuthenticated = await IsAuthenticated();
     if (!isAuthenticated) {
-      navigate("/login");
+      navigate(ROUTES.LOGIN);
     }
   }, [IsAuthenticated, navigate]);
 
   const blockConfirmedUsers = useCallback(() => {
     if (user?.isConfirmed) {
-      navigate("/");
+      navigate(ROUTES.HOME);
     }
   }, [user, navigate]);
 
@@ -42,7 +43,7 @@ export default function RegisterConfirmation() {
         code,
       });
 
-      navigate("/");
+      navigate(ROUTES.HOME);
     } catch (e) {
       console.log(e);
       toast.error("Une erreur est survenue lors de la confirmation");

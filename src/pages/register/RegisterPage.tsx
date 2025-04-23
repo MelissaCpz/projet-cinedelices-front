@@ -5,6 +5,7 @@ import "./registerPage.scss";
 import { useAuth } from "../../context/AuthContext";
 import { useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
+import { ROUTES } from "../../App";
 
 export default function RegisterPage() {
   const [username, setUsername] = useState<string>("");
@@ -30,8 +31,6 @@ export default function RegisterPage() {
       { abortEarly: false },
     );
 
-    console.log("Validation error:", error);
-
     if (error) {
       const errors = error.details.map((err) => err.message);
       setValidationErrors(errors);
@@ -54,7 +53,7 @@ export default function RegisterPage() {
       });
       const { token } = request.data;
       login(token);
-      navigate("/registerConfirmation");
+      navigate(ROUTES.REGISTER_CONFIRMATION);
     } catch (e) {
       console.log(e);
       toast.error("Une erreur est survenue lors de l'inscription");
