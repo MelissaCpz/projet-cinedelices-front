@@ -1,4 +1,4 @@
-@import '@styles/colors.scss';
+@use '@styles/colors.scss' as *;
 
 footer {
     position: relative;
@@ -16,7 +16,7 @@ footer {
         color: #602B00;
     }
 
-    > *:not(:last-child) {
+    >*:not(:last-child) {
         position: relative;
 
         &::after {
