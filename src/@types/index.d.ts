@@ -20,7 +20,7 @@ export type Recipe = {
 
   authorId: number;
   categoryId: number;
-  User?: User;
+  Author: User;
   Compositions: Composition[];
   Media: Media;
   Steps: Step[];
@@ -51,9 +51,10 @@ export type Ingredient = {
 export type Composition = {
   id: number;
   recipe_id: number;
-  ingredient_id: number;
+  ingredientId: number;
   quantity: number;
   unit: string;
+  Ingredient: Ingredient;
 };
 
 export type Category = {
