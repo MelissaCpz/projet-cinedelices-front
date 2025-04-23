@@ -4,11 +4,11 @@ import AddRecipePage from "./pages/addRecipePage/AddRecipePage";
 import HomePage from "./pages/homePage/HomePage";
 import LoginPage from "./pages/login/LoginPage";
 import MediaPage from "./pages/mediaPage/MediaPage";
-import MediasListPage from "./pages/mediasListPage/MediasListPage";
 import RecipePage from "./pages/recipePage/RecipePage";
 import RecipesListPage from "./pages/recipesList/RecipesListPage";
 import RegisterPage from "./pages/register/RegisterPage";
 import RegisterConfirmation from "./pages/registerConfirmation/RegisterConfirmation";
+import MediasListPage from "./pages/mediasList/MediasListPage";
 
 export const ROUTES = {
   HOME: "/",

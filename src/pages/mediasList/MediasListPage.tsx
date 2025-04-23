@@ -6,7 +6,7 @@ import "./mediasListPage.scss";
 import api from "../../utils/api";
 
 
-export default function MediaPage() {
+export default function MediasListPage() {
   const [medias, setMedias] = useState<Media[]>([]);
 
   useEffect(() => {
