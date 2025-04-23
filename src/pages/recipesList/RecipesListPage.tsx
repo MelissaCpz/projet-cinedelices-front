@@ -28,7 +28,7 @@ export default function RecipesListPage() {
         <div className="recipes-grid">
           {recipes.map((recipe) => (
             <Link
-              to={`/recette/${recipe.id}`}
+              to={`/recipes/${recipe.id}`}
               key={recipe.id}
               className="recipe-card-link"
             >
