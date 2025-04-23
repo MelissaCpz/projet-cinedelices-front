@@ -54,8 +54,15 @@ export default function RecipePage() {
           <ul>
             {recipe?.Compositions.map((ingredient) => (
               <li key={ingredient.id}>
-                {ingredient.quantity} {ingredient.unit} de{" "}
-                {ingredient.ingredient_id}
+                <p>
+                  <b style={{ fontWeight: "bold" }}>
+                    {ingredient.quantity}{" "}{ingredient.unit}{" "}
+                  </b>
+                  de{" "}
+                  <b style={{ fontWeight: "bold" }}>
+                    {ingredient.Ingredient.name}
+                  </b>
+                </p>
               </li>
             ))}
           </ul>
