@@ -12,7 +12,6 @@ export default function RecipePage() {
     const getRecipe = async () => {
       try {
         const { data } = await api.get(`/recipes/${id}`);
-        console.log("Données reçues pour la recette :", data);
         setRecipe(data);
       } catch (error) {
         console.error("Erreur lors de la récupération de la recette :", error);
@@ -32,7 +31,7 @@ export default function RecipePage() {
         <div className="recipe-id-details">
           <div className="recipe-id-author">
             <p>
-              <strong>Recette créée par :</strong> {recipe?.User?.username}
+              <strong>Recette créée par :</strong> {recipe?.Author?.username}
             </p>
             <p>
               <strong>Inspirée par :</strong> {recipe?.Media?.title}

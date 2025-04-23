@@ -20,7 +20,7 @@ export type Recipe = {
 
   authorId: number;
   categoryId: number;
-  User?: User;
+  Author: User;
   Compositions: Composition[];
   Media: Media;
   Steps: Step[];
