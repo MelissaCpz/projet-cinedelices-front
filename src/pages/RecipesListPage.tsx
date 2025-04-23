@@ -1,7 +1,9 @@
 import { useState, useEffect } from "react";
-import api from "../utils/api";
-import { Recipe } from "../@types/index";
 import { Link } from "react-router-dom";
+import api from "../utils/api";
+import type { Recipe } from "../@types/index";
+import  { Card } from "../components/card/card";
+import "../components/recipes/recipeList.scss";
 
 export default function RecipesListPage() {
   const [recipes, setRecipes] = useState<Recipe[]>([]);
@@ -21,6 +23,7 @@ export default function RecipesListPage() {
 
   return (
     <>
+    <div className="recipes-wrapper">
       <h2 className="recipes-title">Liste des recettes</h2>
 
       <div className="recipes-grid">
@@ -30,16 +33,19 @@ export default function RecipesListPage() {
             key={recipe.id}
             className="recipe-card-link"
           >
-            <div className="recipe-card-list" key={recipe.id}>
-              <img
-                className="recipe-image"
-                src={recipe.coverImg}
-                alt="photo du film"
-              />
-              <div className="recipe-name">{recipe.name}</div>
-            </div>
+            <Card
+              orientation="vertical"
+              title={recipe.name}
+              img={{
+                src: recipe.coverImg,
+                alt: `Affiche de la recette ${recipe.name}`,
+              }}
+              description={recipe.description}
+              category={recipe.Category?.name}
+            />
           </Link>
         ))}
+      </div>
       </div>
     </>
   );
