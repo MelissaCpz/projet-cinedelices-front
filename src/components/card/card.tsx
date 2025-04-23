@@ -7,6 +7,7 @@ export const Card = ({
   img,
   description,
   category,
+  type = "recipe",
 }: {
   orientation?: "horizontal" | "vertical";
   title: string;
@@ -15,7 +16,8 @@ export const Card = ({
     alt: string;
   };
   description: string;
-  category: string;
+  category?: string;
+  type?: "recipe" | "media";
 }) => {
   return (
     <div className={classNames("card", orientation)}>
@@ -23,9 +25,13 @@ export const Card = ({
       <div className="card-info">
         <h3 className="card-title">{title}</h3>
         <p className="card-description">{description}</p>
+        
         <div className="card-footer">
-          <span className="card-category">{category}</span>
+          {type === "recipe" && (
+            <span className="card-category">{category}</span>
+          )}
         </div>
+        
       </div>
     </div>
   );

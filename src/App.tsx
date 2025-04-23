@@ -3,7 +3,7 @@ import AddRecipePage from "./pages/AddRecipePage";
 import HomePage from "./pages/HomePage";
 import Layout from "./pages/Layout";
 import MediaPage from "./pages/MediaPage";
-import MediasListPage from "./pages/MediasListPage";
+import MediasListPage from "./pages/mediasList/MediasListPage";
 import RecipePage from "./pages/RecipePage";
 import RegisterPage from "./pages/register/RegisterPage";
 import RegisterConfirmation from "./pages/registerConfirmation/RegisterConfirmation";
