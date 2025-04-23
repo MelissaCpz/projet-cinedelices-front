@@ -1,6 +1,6 @@
 import { useParams } from "react-router-dom";
 import { useState, useEffect } from "react";
-import { Recipe } from "../@types/index";
+import type { Recipe } from "../@types/index";
 import api from "../utils/api";
 
 export default function RecipePage() {
@@ -56,7 +56,7 @@ export default function RecipePage() {
             {recipe?.Compositions.map((ingredient) => (
               <li key={ingredient.id}>
                 {ingredient.quantity} {ingredient.unit} de{" "}
-                {ingredient.ingredientId}
+                {ingredient.ingredient_id}
               </li>
             ))}
           </ul>
