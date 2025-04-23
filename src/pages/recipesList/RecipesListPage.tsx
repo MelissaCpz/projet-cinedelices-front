@@ -11,7 +11,7 @@ export default function RecipesListPage() {
   useEffect(() => {
     const getRecipes = async () => {
       try {
-        const { data } = await api.get<Recipe[]>("/recipes");
+        const { data } = await api.get<Recipe[]>("/recipes?limit=50");
         setRecipes(data);
       } catch (error) {
         console.error("Erreur lors de la récupération des recettes :", error);
