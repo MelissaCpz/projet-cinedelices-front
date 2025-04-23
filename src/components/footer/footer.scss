@@ -1,6 +1,10 @@
 @import '@styles/colors.scss';
 
 footer {
+    position: relative;
+    bottom: 0;
+    left: 0;
+    right: 0;
     background-color: $color-primary;
     padding: 20px;
     display: flex;

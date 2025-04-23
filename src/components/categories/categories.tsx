@@ -3,6 +3,7 @@ import "../button/button.scss";
 import type { Category } from "../../@types";
 import "./categories.scss";
 import api from "../../utils/api";
+import { Link } from "react-router-dom";
 
 export const Categories = () => {
   const [recipeCategories, setRecipeCategories] = useState<Category[]>([]);
@@ -21,13 +22,17 @@ export const Categories = () => {
   }, []);
 
   return (
-    <div className="categories">
+    <div>
       <h2>Catégories</h2>
-      <div className="category-buttons">
+      <div className="categories__container">
         {recipeCategories.map((category) => (
-          <button type="button" key={category.id} className="category-btn">
+          <Link
+            to={`/recipes?category=${category.id}`}
+            key={category.id}
+            className="category--btn"
+          >
             {category.name}
-          </button>
+          </Link>
         ))}
       </div>
     </div>

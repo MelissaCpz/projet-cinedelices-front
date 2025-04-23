@@ -1,13 +1,13 @@
-import { Routes, Route } from "react-router-dom";
-import Layout from "./pages/Layout";
+import { Route, Routes } from "react-router-dom";
+import AddRecipePage from "./pages/AddRecipePage";
 import HomePage from "./pages/HomePage";
-import RecipesListPage from "./pages/RecipesListPage";
+import Layout from "./pages/Layout";
+import MediaPage from "./pages/MediaPage";
 import MediasListPage from "./pages/MediasListPage";
+import RecipePage from "./pages/RecipePage";
+import RecipesListPage from "./pages/RecipesListPage";
 import RegisterPage from "./pages/RegisterPage";
 import LoginPage from "./pages/login/LoginPage";
-import RecipePage from "./pages/RecipePage";
-import MediaPage from "./pages/MediaPage";
-import AddRecipePage from "./pages/AddRecipePage";
 
 export default function App() {
   return (

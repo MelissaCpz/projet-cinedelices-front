@@ -34,6 +34,7 @@ export default function Header() {
         </Link>
         {isAuthenticated ? (
           <Button
+            className="test"
             onClick={() => {
               logout();
               setMenuOpen(false);
