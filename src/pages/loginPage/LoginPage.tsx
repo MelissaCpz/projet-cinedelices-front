@@ -37,6 +37,7 @@ export default function LoginPage() {
   return (
     <form action={handleSubmit} className="login">
       <div className="login__container">
+        <h1>Connexion</h1>
         <div className="login__container__input">
           <label htmlFor="email">Email</label>
           <input type="text" placeholder="Email" name="email" />

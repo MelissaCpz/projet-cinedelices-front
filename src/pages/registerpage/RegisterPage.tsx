@@ -72,6 +72,12 @@ export default function RegisterPage() {
   return (
     <form onSubmit={handleSubmit} className="register">
       <div className="register__container">
+        <h1>
+          Inscription
+          <span className="register__container__subtitle">
+            Créez votre compte pour profiter de toutes les fonctionnalités
+          </span>
+        </h1>
         <div className="register__container__input">
           <label htmlFor="username">Nom d'utilisateur</label>
           <input
