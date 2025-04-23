@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, useParams } from "react-router-dom";
-import { Media } from "../@types/index";
+import type { Media } from "../@types/index";
 import api from "../utils/api";
 import { useEffect } from "react";
 
@@ -12,7 +12,6 @@ export default function MediaPage() {
     const getMedia = async () => {
       try {
         const { data } = await api.get(`/medias/${id}/recipes`);
-        console.log("Données reçues pour le média :", data);
         setMedia(data);
       } catch (error) {
         console.error("Erreur lors de la récupération du média :", error);
