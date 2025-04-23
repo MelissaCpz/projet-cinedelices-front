@@ -44,6 +44,7 @@ export default function RecipesListPage() {
                 }}
                 description={recipe.description}
                 category={recipe.Category?.name}
+                type="recipe"
               />
             </Link>
           ))}

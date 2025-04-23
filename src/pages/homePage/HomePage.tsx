@@ -63,6 +63,7 @@ export default function HomePage() {
                     description={recipe.description}
                     category={recipe.Category.name}
                     orientation="vertical"
+                    type="recipe"
                   />
                 </Link>
               ))}
@@ -89,6 +90,7 @@ export default function HomePage() {
                   description={recipe.description}
                   category={recipe.Category.name}
                   orientation="horizontal"
+                  type="recipe"
                 />
               </Link>
             ))}
