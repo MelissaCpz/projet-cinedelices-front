@@ -1,8 +1,8 @@
-import { useState, useEffect } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import api from "../../utils/api";
 import type { Recipe } from "../../@types/index";
 import { Card } from "../../components/card/card";
+import api from "../../utils/api";
 import "./recipesListPage.scss";
 
 export default function RecipesListPage() {
@@ -12,7 +12,6 @@ export default function RecipesListPage() {
     const getRecipes = async () => {
       try {
         const { data } = await api.get<Recipe[]>("/recipes");
-        console.log("Données reçues pour les recettes :", data);
         setRecipes(data);
       } catch (error) {
         console.error("Erreur lors de la récupération des recettes :", error);

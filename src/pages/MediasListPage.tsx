@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import api from "../utils/api";
-import { Media } from "../@types";
+import type { Media } from "../@types";
 import { Link } from "react-router-dom";
 
 export default function MediasListPage() {
@@ -10,7 +10,6 @@ export default function MediasListPage() {
     const getMedias = async () => {
       try {
         const { data } = await api.get<Media[]>("/medias");
-        console.log("Données reçues pour medias :", data);
         setMedias(data);
       } catch (error) {
         console.error("Error fetching medias:", error);
@@ -41,7 +40,7 @@ export default function MediasListPage() {
               <img
                 className="media-item-image"
                 src={media.coverImage}
-                alt="photo de couverture du film ou de la série"
+                alt="Couverture du film ou de la série"
               />
               <p className="media-item-title">{media.title}</p>
               <p className="media-item-description"> {media.anecdote}</p>
