@@ -1,9 +1,9 @@
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
-import api from "../utils/api";
-import type { Recipe } from "../@types/index";
-import { Card } from "../components/card/card";
-import "../components/recipes/recipeList.scss";
+import api from "../../utils/api";
+import type { Recipe } from "../../@types/index";
+import { Card } from "../../components/card/card";
+import "./recipesListPage.scss";
 
 export default function RecipesListPage() {
   const [recipes, setRecipes] = useState<Recipe[]>([]);

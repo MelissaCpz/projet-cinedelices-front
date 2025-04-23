@@ -5,9 +5,9 @@ import Layout from "./pages/Layout";
 import MediaPage from "./pages/MediaPage";
 import MediasListPage from "./pages/MediasListPage";
 import RecipePage from "./pages/RecipePage";
-import RecipesListPage from "./pages/RecipesListPage";
 import RegisterPage from "./pages/RegisterPage";
 import LoginPage from "./pages/login/LoginPage";
+import RecipesListPage from "./pages/recipesList/RecipesListPage";
 
 export default function App() {
   return (
