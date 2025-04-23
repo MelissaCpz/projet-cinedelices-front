@@ -22,7 +22,7 @@
         width: 70%;
         max-width: 550px;
         padding: 12px 20px;
-        border: 1px solid $color-primary;;
+        border: 1px solid $color-border;;
         border-radius: 50px;
         font-size: 1rem;
         margin-top: 10px;
@@ -30,7 +30,7 @@
         background-color: transparent;
         
         &::placeholder {
-            color: $color-primary;
+            color: $color-text-light;
         }
         
         &:focus {
