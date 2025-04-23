@@ -6,7 +6,7 @@ import LoginPage from "./pages/loginPage/LoginPage";
 import MediaPage from "./pages/mediaPage/MediaPage";
 import RecipePage from "./pages/recipePage/RecipePage";
 import RecipesListPage from "./pages/recipesListPage/RecipesListPage";
-import RegisterPage from "./pages/registerpage/RegisterPage";
+import RegisterPage from "./pages/registerPage/RegisterPage";
 import RegisterConfirmation from "./pages/registerConfirmationPage/RegisterConfirmationPage";
 import MediasListPage from "./pages/mediasListPage/MediasListPage";
 
