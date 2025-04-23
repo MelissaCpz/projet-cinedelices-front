@@ -1,10 +1,10 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import type { Recipe } from "../@types";
-import api from "../utils/api";
-import { SearchBar } from "../components/searchbar/searchbar";
-import { Categories } from "../components/categories/categories";
-import { Card } from "../components/card/card";
+import type { Recipe } from "../../@types";
+import api from "../../utils/api";
+import { SearchBar } from "../../components/searchbar/searchbar";
+import { Categories } from "../../components/categories/categories";
+import { Card } from "../../components/card/card";
 
 export default function HomePage() {
   const [recipes, setRecipes] = useState<Recipe[]>([]);

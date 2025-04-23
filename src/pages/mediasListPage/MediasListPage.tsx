@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
-import api from "../utils/api";
-import type { Media } from "../@types";
+import api from "../../utils/api";
+import type { Media } from "../../@types";
 import { Link } from "react-router-dom";
 
 export default function MediasListPage() {

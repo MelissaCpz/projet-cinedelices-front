@@ -1,7 +1,7 @@
 import { useParams } from "react-router-dom";
 import { useState, useEffect } from "react";
-import type { Recipe } from "../@types/index";
-import api from "../utils/api";
+import type { Recipe } from "../../@types/index";
+import api from "../../utils/api";
 
 export default function RecipePage() {
   const { id } = useParams<{ id: string }>();

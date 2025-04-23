@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link, useParams } from "react-router-dom";
-import type { Media } from "../@types/index";
-import api from "../utils/api";
+import type { Media } from "../../@types/index";
+import api from "../../utils/api";
 import { useEffect } from "react";
 
 export default function MediaPage() {
@@ -44,7 +44,7 @@ export default function MediaPage() {
 
         <div className="media-detail-recipe-grid">
           {media?.Recipes.map((recipe) => (
-            <Link to={`/recette/${recipe.id}`} key={recipe.id}>
+            <Link to={`/recipes/${recipe.id}`} key={recipe.id}>
               <div className="recipe-card-media" key={recipe.id}>
                 <img
                   className="recipe-card-media-image"
