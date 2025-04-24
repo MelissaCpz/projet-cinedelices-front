@@ -15,7 +15,6 @@ export default function RecipesListPage() {
   const name = searchParams.get("name");
   const categoryId = searchParams.get("categoryId");
 
-  // biome-ignore lint/correctness/useExhaustiveDependencies: <explanation>
     useEffect(() => {
     const getRecipes = async () => {
       try {
