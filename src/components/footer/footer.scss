@@ -1,0 +1,33 @@
+@use '@styles/colors.scss' as *;
+
+footer {
+    position: relative;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background-color: $color-primary;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+
+    * {
+        color: #602B00;
+    }
+
+    >*:not(:last-child) {
+        position: relative;
+
+        &::after {
+            content: '';
+            display: block;
+            position: absolute;
+            right: -10px;
+            top: 0;
+            bottom: 0;
+            width: 1px;
+            background-color: #602B00;
+        }
+    }
+}
