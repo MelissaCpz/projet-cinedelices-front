@@ -23,12 +23,12 @@ export const SearchBar = ({
   };
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
-    if (e.key === "Enter" && search.trim()) {
-      const url = isMediaPage
-        ? `/medias?title=${encodeURIComponent(search)}`
-        : `/recipes?name=${encodeURIComponent(search)}`;
-      navigate(url);
-    }
+    if (e.key !== "Enter") return;
+
+    const url = isMediaPage
+      ? `/medias?title=${encodeURIComponent(search)}`
+      : `/recipes?name=${encodeURIComponent(search)}`;
+    navigate(url);
   };
 
   return (
