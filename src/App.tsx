@@ -9,6 +9,7 @@ import RecipesListPage from "./pages/recipesListPage/RecipesListPage";
 import RegisterConfirmation from "./pages/registerConfirmationPage/RegisterConfirmationPage";
 import MediasListPage from "./pages/mediasListPage/MediasListPage";
 import RegisterPage from "./pages/registerpage/RegisterPage";
+import ProtectedRoute from "./components/protectedRoute";
 
 export const ROUTES = {
   HOME: "/",
@@ -29,7 +30,14 @@ export default function App() {
         <Route index element={<HomePage />} />
         <Route path={ROUTES.RECIPES} element={<RecipesListPage />} />
         <Route path={ROUTES.RECIPE} element={<RecipePage />} />
-        <Route path={ROUTES.ADD_RECIPE} element={<AddRecipePage />} />
+        <Route
+          path={ROUTES.ADD_RECIPE}
+          element={
+            <ProtectedRoute>
+              <AddRecipePage />
+            </ProtectedRoute>
+          }
+        />
         <Route path={ROUTES.MEDIAS} element={<MediasListPage />} />
         <Route path={ROUTES.MEDIA} element={<MediaPage />} />
         <Route path={ROUTES.REGISTER} element={<RegisterPage />} />
