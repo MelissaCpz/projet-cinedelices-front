@@ -15,13 +15,13 @@ export default function RecipesListPage() {
   const name = searchParams.get("name");
   const categoryId = searchParams.get("categoryId");
 
-    useEffect(() => {
+  useEffect(() => {
     const getRecipes = async () => {
       try {
         console.log("requete API :", {
           name,
           categoryId,
-      });
+        });
 
         const { data } = await api.get<Recipe[]>("/recipes", {
           params: {
@@ -40,7 +40,7 @@ export default function RecipesListPage() {
 
   return (
     <>
-          <SearchBar />
+      <SearchBar />
       <div className="recipes-wrapper">
         <h2 className="recipes-title">Liste des recettes</h2>
 

@@ -13,12 +13,12 @@ interface BaseCardProps {
 
 interface RecipeCardProps extends BaseCardProps {
   type: "recipe";
-  category: string; 
+  category: string;
 }
 
 interface MediaCardProps extends BaseCardProps {
   type: "media";
-  category?: string; 
+  category?: string;
 }
 
 type CardProps = RecipeCardProps | MediaCardProps;

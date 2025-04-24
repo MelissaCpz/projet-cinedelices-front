@@ -6,7 +6,6 @@ import { Card } from "../../components/card/card";
 import "./mediasListPage.scss";
 import api from "../../utils/api";
 
-
 export default function MediasListPage() {
   const [medias, setMedias] = useState<Media[]>([]);
   const location = useLocation();
@@ -33,10 +32,10 @@ export default function MediasListPage() {
   return (
     <>
       <SearchBar />
-    <div className="medias-wrapper">
-      <div className="medias-title">
-        <h1>Liste des films et séries</h1>
-      </div>
+      <div className="medias-wrapper">
+        <div className="medias-title">
+          <h1>Liste des films et séries</h1>
+        </div>
         <div className="medias-grid">
           {medias.map((media) => (
             <Link
@@ -53,7 +52,7 @@ export default function MediasListPage() {
                   alt: `Affiche du média ${media.title}`,
                 }}
                 description={media.anecdote}
-                />
+              />
             </Link>
           ))}
         </div>

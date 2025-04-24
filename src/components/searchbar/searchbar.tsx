@@ -4,33 +4,32 @@ import { useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 
 export const SearchBar = ({
-    className,
-  }: {
-    className?: React.HTMLAttributes<HTMLDivElement>["className"];
-  }) => {
-    const [search, setSearch] = useState("");
-    const navigate = useNavigate();
-    const location = useLocation();
+  className,
+}: {
+  className?: React.HTMLAttributes<HTMLDivElement>["className"];
+}) => {
+  const [search, setSearch] = useState("");
+  const navigate = useNavigate();
+  const location = useLocation();
 
-    const isMediaPage = location.pathname === "/medias";
+  const isMediaPage = location.pathname === "/medias";
 
-        const placeholderText = isMediaPage
-          ? "Rechercher un film ou une série..."
-          : "Rechercher une recette...";
+  const placeholderText = isMediaPage
+    ? "Rechercher un film ou une série..."
+    : "Rechercher une recette...";
 
-    const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-      setSearch(e.target.value);
-    };
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    setSearch(e.target.value);
+  };
 
-    const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
-      if (e.key === "Enter" && search.trim()) {
-      
-        const url = isMediaPage
-          ? `/medias?title=${encodeURIComponent(search)}`
-          : `/recipes?name=${encodeURIComponent(search)}`;
-        navigate(url);
-      }
-    };
+  const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    if (e.key === "Enter" && search.trim()) {
+      const url = isMediaPage
+        ? `/medias?title=${encodeURIComponent(search)}`
+        : `/recipes?name=${encodeURIComponent(search)}`;
+      navigate(url);
+    }
+  };
 
   return (
     <section className={classnames("search", className)}>
@@ -43,5 +42,5 @@ export const SearchBar = ({
         onKeyDown={handleKeyDown}
       />
     </section>
-  ); 
+  );
 };
