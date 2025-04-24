@@ -42,18 +42,20 @@ export default function Header() {
         <Link to={ROUTES.MEDIAS} onClick={() => setMenuOpen(false)}>
           Films/Séries
         </Link>
-        <Link to={ROUTES.ADD_RECIPE} onClick={() => setMenuOpen(false)}>
-          Ajouter une recette
-        </Link>
         {isAuthenticated ? (
-          <Button
-            onClick={() => {
-              logout();
-              setMenuOpen(false);
-            }}
-          >
-            Déconnexion
-          </Button>
+          <>
+            <Link to={ROUTES.ADD_RECIPE} onClick={() => setMenuOpen(false)}>
+              Ajouter une recette
+            </Link>
+            <Button
+              onClick={() => {
+                logout();
+                setMenuOpen(false);
+              }}
+            >
+              Déconnexion
+            </Button>
+          </>
         ) : (
           <>
             <Link to={ROUTES.REGISTER} onClick={() => setMenuOpen(false)}>
