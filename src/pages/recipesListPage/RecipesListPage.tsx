@@ -10,11 +10,25 @@ export default function RecipesListPage() {
   const [recipes, setRecipes] = useState<Recipe[]>([]);
   const location = useLocation();
   const searchParams = new URLSearchParams(location.search);
+  const name = searchParams.get("name");
   const categoryId = searchParams.get("categoryId");
-  useEffect(() => {
+
+  // biome-ignore lint/correctness/useExhaustiveDependencies: <explanation>
+    useEffect(() => {
     const getRecipes = async () => {
       try {
-        const { data } = await api.get<Recipe[]>(`/recipes?limit=50&categoryId=${categoryId}`);
+        console.log("requete API :", {
+          name,
+          categoryId,
+      });
+
+        const { data } = await api.get<Recipe[]>("/recipes", {
+          params: {
+            name,
+            categoryId,
+            limit: 50,
+          },
+        });
         setRecipes(data);
       } catch (error) {
         console.error("Erreur lors de la récupération des recettes :", error);
