@@ -22,8 +22,9 @@ interface JwtPayload {
 interface AuthContextType {
   user: JwtPayload | null;
   IsAuthenticated: () => Promise<boolean>;
-  login: (token: string) => void;
+  login: (token: string, refreshToken: string) => void;
   logout: () => void;
+  refreshAuthToken: () => Promise<void>;
 }
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
@@ -41,42 +42,76 @@ interface AuthProviderProps {
 export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
   const [user, setUser] = useState<JwtPayload | null>(null);
 
-  const loadUserFromCookie = useCallback(() => {
-    const token = Cookies.get("token");
+  const loadUserFromCookie = useCallback(async () => {
+    let token = Cookies.get("token");
+    const refreshToken = Cookies.get("refreshToken");
+
     if (token) {
       try {
-        const decoded = jwtDecode<JwtPayload>(token);
-        // Vérifier expiration
+        let decoded = jwtDecode<JwtPayload>(token);
         const now = Date.now() / 1000;
-        if (decoded.exp < now) {
-          Cookies.remove("token");
-          setUser(null);
-        } else {
+
+        if (decoded.exp < now && refreshToken) {
+          await refreshAuthToken();
+          token = Cookies.get("token") || "";
+          decoded = jwtDecode<JwtPayload>(token);
+        }
+
+        if (decoded.exp > now) {
           setUser(decoded);
+        } else {
+          logout();
         }
       } catch (error) {
         console.error("Token invalide");
-        Cookies.remove("token");
-        setUser(null);
+        logout();
       }
-    } else {
-      setUser(null);
     }
   }, []);
+
+  const refreshAuthToken = async () => {
+    const refreshToken = Cookies.get("refreshToken");
+    if (!refreshToken) return logout();
+
+    try {
+      const response = await fetch("/refresh", {
+        method: "GET",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ refreshToken }),
+      });
+
+      if (!response.ok) throw new Error("Refresh failed");
+
+      const { token: newToken } = await response.json();
+      Cookies.set("token", newToken, {
+        expires: new Date(Date.now() + 10 * 60 * 1000),
+      });
+
+      const decoded = jwtDecode<JwtPayload>(newToken);
+      setUser(decoded);
+    } catch (error) {
+      console.error("Failed to refresh token", error);
+      logout();
+    }
+  };
 
   useEffect(() => {
     loadUserFromCookie();
   }, [loadUserFromCookie]);
 
-  const login = (token: string) => {
+  const login = (token: string, refreshToken: string) => {
     Cookies.set("token", token, {
-      expires: new Date(Date.now() + 10 * 60 * 1000), // 10 minutes
+      expires: new Date(Date.now() + 10 * 60 * 1000),
     });
+    Cookies.set("refreshToken", refreshToken, { expires: 7 }); // expires in 7 days for example
     loadUserFromCookie();
   };
 
   const logout = () => {
     Cookies.remove("token");
+    Cookies.remove("refreshToken");
     setUser(null);
   };
 
@@ -89,11 +124,8 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
           if (token) {
             try {
               const decoded = jwtDecode<JwtPayload>(token);
-              // Vérifier expiration
-              const now = Date.now() / 1000;
-              return decoded.exp > now;
-            } catch (error) {
-              console.error("Token invalide");
+              return decoded.exp > Date.now() / 1000;
+            } catch {
               return false;
             }
           }
@@ -101,6 +133,7 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
         },
         login,
         logout,
+        refreshAuthToken,
       }}
     >
       {children}

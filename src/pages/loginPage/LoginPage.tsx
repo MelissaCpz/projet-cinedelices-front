@@ -53,8 +53,9 @@ export default function LoginPage() {
       });
 
       const token = response.data.token;
+      const refreshToken = response.data.refreshToken;
 
-      login(token);
+      login(token, refreshToken);
 
       toast.success("Connexion réussie !", {
         hideProgressBar: true,

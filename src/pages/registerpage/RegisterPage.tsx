@@ -56,8 +56,8 @@ export default function RegisterPage() {
         email: email,
         password: password,
       });
-      const { token } = request.data;
-      login(token);
+      const { token, refreshToken } = request.data;
+      login(token, refreshToken);
       navigate(ROUTES.REGISTER_CONFIRMATION);
     } catch (e) {
       console.log(e);
