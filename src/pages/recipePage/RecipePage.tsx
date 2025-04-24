@@ -26,7 +26,11 @@ export default function RecipePage() {
       <h1 className="recipe__header">{recipe?.name}</h1>
 
       <div className="recipe__wrapper">
-        <img src={recipe?.coverImg} alt="" className="recipe__image" />
+        <img
+          src={recipe?.coverImg || "/recipe-placeholder.jpg"}
+          alt=""
+          className="recipe__image"
+        />
 
         <div className="recipe__details">
           <div className="recipe__details__author">
