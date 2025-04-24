@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
+import { SearchBar } from "../../components/searchbar/searchbar";
 import type { Recipe } from "../../@types/index";
 import { Card } from "../../components/card/card";
 import api from "../../utils/api";
@@ -9,6 +10,7 @@ import { ROUTES } from "../../App";
 export default function RecipesListPage() {
   const [recipes, setRecipes] = useState<Recipe[]>([]);
   const location = useLocation();
+
   const searchParams = new URLSearchParams(location.search);
   const name = searchParams.get("name");
   const categoryId = searchParams.get("categoryId");
@@ -35,10 +37,11 @@ export default function RecipesListPage() {
       }
     };
     getRecipes();
-  }, [categoryId]);
+  }, [name, categoryId]);
 
   return (
     <>
+          <SearchBar />
       <div className="recipes-wrapper">
         <h2 className="recipes-title">Liste des recettes</h2>
 
