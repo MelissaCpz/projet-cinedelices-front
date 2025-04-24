@@ -1,10 +1,10 @@
-import { useState, useEffect, type ChangeEvent, type FormEvent } from "react";
+import { type ChangeEvent, useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import api from "../../utils/api";
-import "./addRecipePage.scss";
-import { useAuth } from "../../context/AuthContext";
 import { toast } from "react-toastify";
-import axios from "axios";
+import { useAuth } from "../../context/AuthContext";
+import api from "../../utils/api";
+import { CreateRecipeSchema } from "../../validators/recipesValidator";
+import "./addRecipePage.scss";
 
 interface Category {
   id: string;
@@ -46,6 +46,7 @@ export default function AddRecipePage() {
   const [categories, setCategories] = useState<Category[]>([]);
   const [medias, setMedias] = useState<Media[]>([]);
   const [ingredients, setIngredients] = useState<Ingredient[]>([]);
+  const [errors, setErrors] = useState<Record<string, string>>({});
 
   const [recipeData, setRecipeData] = useState<RecipeData>({
     name: "",
@@ -134,8 +135,11 @@ export default function AddRecipePage() {
   };
 
   const uploadCoverImage = async (recipeId: string, image: File) => {
-    if (!["image/jpeg", "image/png", "image/webp"].includes(image.type)) {
-      alert("Type d'image invalide. Seuls JPEG, PNG et WEBP sont acceptés.");
+    if (!["image/jpeg", "image/png", "image/webp"].includes(image?.type)) {
+      toast.error(
+        "L'image de couverture n'a pas pu être téléchargée. Veuillez choisir un fichier au format JPEG, PNG ou WEBP.",
+        { autoClose: 2000 },
+      );
       return;
     }
 
@@ -147,63 +151,64 @@ export default function AddRecipePage() {
         headers: { "Content-Type": "multipart/form-data" },
       });
     } catch (error) {
-      console.error("Erreur lors de l'upload de l'image :", error);
       alert("Erreur lors de l'upload de l'image de couverture.");
     }
   };
 
-  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
-    const toastInfo = toast.info("Création de la recette en cours...", {
-      isLoading: true,
+    const recipeDetails = {
+      name: recipeData.name,
+      description: recipeData.description,
+      authorId: user?.id,
+      mediaId: recipeData.mediaId,
+      categoryId: recipeData.categoryId,
+      composition: recipeIngredients,
+      steps: steps.map((step) => ({ description: step.description })),
+    };
+
+    const validationResult = CreateRecipeSchema.validate(recipeDetails, {
+      abortEarly: false,
+      allowUnknown: true,
     });
 
-    try {
-      const { data } = await api.post("/recipes", {
-        name: recipeData.name,
-        description: recipeData.description,
-        // biome-ignore lint/style/noNonNullAssertion: <explanation>
-        authorId: user!.id,
-        categoryId: recipeData.categoryId,
-        mediaId: recipeData.mediaId,
-        composition: recipeIngredients,
-        steps,
-      });
-
-      if (recipeData.coverImg) {
-        await uploadCoverImage(data.id, recipeData.coverImg);
+    if (validationResult.error) {
+      const errorObj: Record<string, string> = {};
+      for (const detail of validationResult.error.details) {
+        const path = detail.path.join(".");
+        errorObj[path] = detail.message;
       }
 
-      toast.update(toastInfo, {
+      setErrors(errorObj);
+      return;
+    }
+
+    setErrors({});
+    const toastId = toast.loading("Création de la recette...");
+
+    try {
+      const { data } = await api.post("/recipes", recipeDetails);
+      await uploadCoverImage(data.id, recipeData.coverImg as File);
+
+      toast.update(toastId, {
         render: "Recette créée avec succès !",
         type: "success",
         isLoading: false,
         autoClose: 2000,
       });
-
       navigate(`/recipes/${data.id}`);
     } catch (error) {
-      if (!axios.isAxiosError(error)) {
-        toast.update(toastInfo, {
-          render: "Erreur lors de la création de la recette.",
-          type: "error",
-          isLoading: false,
-          autoClose: 2000,
-        });
-        return;
-      }
-
-      toast.update(toastInfo, {
-        render:
-          error.response?.data.message ||
-          "Erreur lors de la création de la recette.",
+      console.error(error);
+      toast.update(toastId, {
+        render: "Erreur lors de la création de la recette.",
         type: "error",
         isLoading: false,
-        autoClose: false,
+        autoClose: 2000,
       });
     }
   };
+
   return (
     <div className="create-recipe">
       <h1 className="create-recipe__title">Créer une nouvelle recette</h1>
@@ -223,6 +228,7 @@ export default function AddRecipePage() {
               placeholder="Ex: Ratatouille provençale"
               required
             />
+            {errors.name && <div className="error-message">{errors.name}</div>}
           </div>
 
           <div className="form-group">
@@ -236,6 +242,9 @@ export default function AddRecipePage() {
               required
               rows={4}
             />
+            {errors.description && (
+              <div className="error-message">{errors.description}</div>
+            )}
           </div>
 
           <div className="form-row">
@@ -255,6 +264,9 @@ export default function AddRecipePage() {
                   </option>
                 ))}
               </select>
+              {errors.categoryId && (
+                <div className="error-message">{errors.categoryId}</div>
+              )}
             </div>
 
             <div className="form-group">
@@ -273,6 +285,9 @@ export default function AddRecipePage() {
                   </option>
                 ))}
               </select>
+              {errors.mediaId && (
+                <div className="error-message">{errors.mediaId}</div>
+              )}
             </div>
           </div>
 
@@ -325,6 +340,11 @@ export default function AddRecipePage() {
                     </option>
                   ))}
                 </select>
+                {errors[`composition.${index}.ingredientId`] && (
+                  <div className="error-message">
+                    {errors[`composition.${index}.ingredientId`]}
+                  </div>
+                )}
               </div>
 
               <div className="form-group quantity-group">
@@ -340,6 +360,11 @@ export default function AddRecipePage() {
                   min="0"
                   step="any"
                 />
+                {errors[`composition.${index}.quantity`] && (
+                  <div className="error-message">
+                    {errors[`composition.${index}.quantity`]}
+                  </div>
+                )}
               </div>
 
               <div className="form-group unit-group">
@@ -353,6 +378,11 @@ export default function AddRecipePage() {
                   placeholder="Ex: g"
                   required
                 />
+                {errors[`composition.${index}.unit`] && (
+                  <div className="error-message">
+                    {errors[`composition.${index}.unit`]}
+                  </div>
+                )}
               </div>
 
               <button
@@ -387,6 +417,11 @@ export default function AddRecipePage() {
                   required
                   rows={2}
                 />
+                {errors[`steps.${index}.description`] && (
+                  <div className="error-message">
+                    {errors[`steps.${index}.description`]}
+                  </div>
+                )}
               </div>
 
               <button
