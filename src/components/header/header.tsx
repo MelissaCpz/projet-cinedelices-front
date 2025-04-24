@@ -42,6 +42,9 @@ export default function Header() {
         <Link to={ROUTES.MEDIAS} onClick={() => setMenuOpen(false)}>
           Films/Séries
         </Link>
+        <Link to={ROUTES.ADD_RECIPE} onClick={() => setMenuOpen(false)}>
+          Ajouter une recette
+        </Link>
         {isAuthenticated ? (
           <Button
             onClick={() => {
