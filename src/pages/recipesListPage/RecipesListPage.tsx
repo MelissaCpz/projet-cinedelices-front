@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
+import { SearchBar } from "../../components/searchbar/searchbar";
 import type { Recipe } from "../../@types/index";
 import { Card } from "../../components/card/card";
 import api from "../../utils/api";
@@ -9,22 +10,37 @@ import { ROUTES } from "../../App";
 export default function RecipesListPage() {
   const [recipes, setRecipes] = useState<Recipe[]>([]);
   const location = useLocation();
+
   const searchParams = new URLSearchParams(location.search);
+  const name = searchParams.get("name");
   const categoryId = searchParams.get("categoryId");
+
   useEffect(() => {
     const getRecipes = async () => {
       try {
-        const { data } = await api.get<Recipe[]>(`/recipes?limit=50&categoryId=${categoryId}`);
+        console.log("requete API :", {
+          name,
+          categoryId,
+        });
+
+        const { data } = await api.get<Recipe[]>("/recipes", {
+          params: {
+            name,
+            categoryId,
+            limit: 50,
+          },
+        });
         setRecipes(data);
       } catch (error) {
         console.error("Erreur lors de la récupération des recettes :", error);
       }
     };
     getRecipes();
-  }, [categoryId]);
+  }, [name, categoryId]);
 
   return (
     <>
+      <SearchBar />
       <div className="recipes-wrapper">
         <h2 className="recipes-title">Liste des recettes</h2>
 
