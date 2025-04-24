@@ -27,7 +27,7 @@ export const Categories = () => {
       <div className="categories__container">
         {recipeCategories.map((category) => (
           <Link
-            to={`/recipes?category=${category.id}`}
+            to={`/recipes?categoryId=${category.id}`}
             key={category.id}
             className="category--btn"
           >
