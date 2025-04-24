@@ -43,14 +43,19 @@ export default function Header() {
           Films/Séries
         </Link>
         {isAuthenticated ? (
-          <Button
-            onClick={() => {
-              logout();
-              setMenuOpen(false);
-            }}
-          >
-            Déconnexion
-          </Button>
+          <>
+            <Link to={ROUTES.ADD_RECIPE} onClick={() => setMenuOpen(false)}>
+              Ajouter une recette
+            </Link>
+            <Button
+              onClick={() => {
+                logout();
+                setMenuOpen(false);
+              }}
+            >
+              Déconnexion
+            </Button>
+          </>
         ) : (
           <>
             <Link to={ROUTES.REGISTER} onClick={() => setMenuOpen(false)}>

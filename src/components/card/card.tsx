@@ -33,7 +33,20 @@ export const Card = ({
 }: CardProps) => {
   return (
     <div className={classNames("card", orientation)}>
-      <img src={img.src} alt={img.alt} className="card-img" />
+      {/* <img src={img.src} alt={img.alt} className="card-img" /> */}
+      {/* 
+        src={recipe?.coverImg || "/recipe-placeholder.jpg"}
+        if image is not found, use default image for recipe only, for media use media-placeholder.jpg
+       */}
+      <img
+        src={
+          type === "recipe"
+            ? img.src || "/recipe-placeholder.jpg"
+            : img.src || "/media-placeholder.jpg"
+        }
+        alt={img.alt}
+        className="card-img"
+      />
       <div className="card-info">
         <h3 className="card-title">{title}</h3>
         <p className="card-description">{description}</p>

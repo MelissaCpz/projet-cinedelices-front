@@ -51,7 +51,10 @@ export default function MediaPage() {
             >
               <Card
                 title="Recette"
-                img={{ alt: recipe.name, src: recipe.coverImg }}
+                img={{
+                  alt: recipe.name,
+                  src: recipe.coverImg,
+                }}
                 orientation="horizontal"
                 description={recipe.description}
                 type="recipe"
