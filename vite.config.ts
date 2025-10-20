@@ -11,4 +11,10 @@ export default defineConfig({
       "@styles": "/src/styles",
     },
   },
+  server: {
+    proxy: {
+      // toutes les requêtes commençant par /api sont redirigées vers ton backend
+      "/api": "http://localhost:3000",
+    },
+  },
 });

@@ -1,25 +1,37 @@
 import { useEffect, useState } from "react";
-import "../button/button.scss";
+import { Link } from "react-router-dom";
+import api from "../../utils/api";
 import type { Category } from "../../@types";
 import "./categories.scss";
-import api from "../../utils/api";
-import { Link } from "react-router-dom";
 
 export const Categories = () => {
   const [recipeCategories, setRecipeCategories] = useState<Category[]>([]);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     const getRecipeCategory = async () => {
       try {
         const { data } = await api.get<Category[]>("/categories");
-        setRecipeCategories(data);
+        console.log("Data received from API:", data);
+
+        // S'assure que data est bien un tableau
+        setRecipeCategories(Array.isArray(data) ? data : []);
       } catch (error) {
         console.error("Error fetching categories:", error);
+        setRecipeCategories([]);
+      } finally {
+        setLoading(false);
       }
     };
 
     getRecipeCategory();
   }, []);
+
+  if (loading) return <p>Chargement des catégories...</p>;
+
+  if (!Array.isArray(recipeCategories) || recipeCategories.length === 0) {
+    return <p>Aucune catégorie disponible</p>;
+  }
 
   return (
     <div>
@@ -38,3 +50,4 @@ export const Categories = () => {
     </div>
   );
 };
+
